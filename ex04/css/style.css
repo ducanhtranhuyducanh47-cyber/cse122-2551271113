@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  background: #f7f9fb;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.bai-viet {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.bai-viet h1 {
+  margin: 0 0 16px;
+  font-size: 26px;
+  color: #1565C0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bai-viet h1 span {
+  display: block;
+  font-size: 0.7em;
+}
+
+.anh-banner {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.bai-viet p {
+  margin: 0 0 14px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.bai-viet p:not(.thanh-phu)::first-letter {
+  float: left;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #C62828;
+  line-height: 0.85;
+  padding: 0.1rem 0.35rem 0 0;
+}
+
+p.thanh-phu {
+  background: #1565C0;
+  color: #FFFFFF;
+  text-align: right;
+  padding: 6px 10px;
+  font-size: 15px;
+}
