@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.khung-tho {
+  flex-shrink: 0;
+  width: 640px;
+  padding: 24px;
+  background: #FFFDE7;
+  border: 1px solid #9E9E9E;
+  text-align: center;
+}
+
+.khung-tho h1 {
+  margin: 0 0 20px;
+  padding: 6px 0;
+  background: #FFD9E6;
+  color: #D40000;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.kho {
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.xanh {
+  color: #0033CC;
+}
+
+.do {
+  color: #D40000;
+}
+
+.khung-tho hr {
+  width: 55%;
+  margin: 16px auto;
+  border: none;
+  border-top: 1px solid #0033CC;
+}
