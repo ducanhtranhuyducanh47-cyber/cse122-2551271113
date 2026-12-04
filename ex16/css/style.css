@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background: #f3f0fb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+}
+
+.ung-dung {
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+header {
+  background: #6d28d9;
+  color: #FFFFFF;
+  padding: 18px 24px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+header p {
+  margin: 0;
+  font-size: 13px;
+  color: #ddd6fe;
+}
+
+.thanh-nhap {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ede9fe;
+}
+
+.thanh-nhap input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.thanh-nhap input:focus {
+  outline: 2px solid #c4b5fd;
+  border-color: #6d28d9;
+}
+
+.thanh-nhap button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #6d28d9;
+  color: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.thanh-nhap button:hover {
+  background: #5b21b6;
+}
+
+#danh-sach {
+  list-style: none;
+  margin: 0;
+  padding: 0 24px;
+}
+
+#danh-sach li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #ede9fe;
+  cursor: pointer;
+}
+
+.o-kiem {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 2px solid #c4b5fd;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+.ten-viec {
+  flex: 1;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+li.done .o-kiem {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+
+li.done .ten-viec {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.nut-xoa {
+  border: none;
+  background: #fde2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nut-xoa:hover {
+  background: #fecaca;
+}
+
+.chan-trang {
+  padding: 14px 24px;
+  font-size: 13px;
+  color: #6b7280;
+  background: #faf8ff;
+}
