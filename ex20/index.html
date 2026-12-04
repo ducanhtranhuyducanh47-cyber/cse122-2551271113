@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm hiệu ứng ảnh — CSS3 Filter &amp; SVG</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1 class="tieu-de">Phòng thí nghiệm hiệu ứng ảnh</h1>
+  <p class="mo-ta">Thử nghiệm 13 hiệu ứng CSS3 Filter, Transform và SVG Filter trên cùng một bức ảnh.</p>
+
+  <div class="khung-anh">
+    <img id="anh" src="images/hoahong.gif" alt="Hoa hồng">
+    <p class="chu-nghe-thuat">Special For You</p>
+  </div>
+
+  <div class="thanh-nut">
+    <button type="button" class="active" data-hieu-ung="Gray">Gray</button>
+    <button type="button" data-hieu-ung="Xray">Xray</button>
+    <button type="button" data-hieu-ung="Invert">Invert</button>
+    <button type="button" data-hieu-ung="FlipH">FlipH</button>
+    <button type="button" data-hieu-ung="FlipV">FlipV</button>
+    <button type="button" data-hieu-ung="Glow">Glow</button>
+    <button type="button" data-hieu-ung="Shadow">Shadow</button>
+    <button type="button" data-hieu-ung="BoldShadow">Bold Shadow</button>
+    <button type="button" data-hieu-ung="DropShadow">DropShadow</button>
+    <button type="button" data-hieu-ung="Blur">Blur</button>
+    <button type="button" data-hieu-ung="Wave">Wave</button>
+    <button type="button" data-hieu-ung="Mask">Mask</button>
+    <button type="button" data-hieu-ung="Alpha">Alpha</button>
+  </div>
+
+  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+  <svg width="0" height="0" class="svg-loc" aria-hidden="true" focusable="false">
+    <filter id="song">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="2" seed="3" result="nhieu"/>
+      <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="25" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script>
+    (function () {
+      "use strict";
+      var anh = document.getElementById("anh");
+      var cacNut = document.querySelectorAll(".thanh-nut button");
+      var hieuUng = {
+        Gray:       { filter: "grayscale(1)" },
+        Xray:       { filter: "invert(1) grayscale(1) contrast(1.4)" },
+        Invert:     { filter: "invert(1)" },
+        FlipH:      { transform: "scaleX(-1)" },
+        FlipV:      { transform: "scaleY(-1)" },
+        Glow:       { filter: "drop-shadow(0 0 14px #ffd54f) saturate(1.5)" },
+        Shadow:     { filter: "drop-shadow(6px 6px 4px rgba(0,0,0,0.6))" },
+        BoldShadow: { filter: "drop-shadow(10px 10px 0 rgba(0,0,0,0.8))" },
+        DropShadow: { filter: "drop-shadow(0 12px 10px rgba(0,0,0,0.5))" },
+        Blur:       { filter: "blur(4px)" },
+        Wave:       { filter: "url(#song)" },
+        Mask:       { mask: "radial-gradient(circle, black 55%, transparent 75%)" },
+        Alpha:      { filter: "opacity(0.35)" }
+      };
+
+      function apDung(ten) {
+        var h = hieuUng[ten] || {};
+        anh.style.filter = h.filter || "none";
+        anh.style.transform = h.transform || "none";
+        anh.style.webkitMaskImage = h.mask || "none";
+        anh.style.maskImage = h.mask || "none";
+      }
+
+      cacNut.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+          cacNut.forEach(function (n) { n.classList.remove("active"); });
+          nut.classList.add("active");
+          apDung(nut.dataset.hieuUng);
+        });
+      });
+
+      // Mặc định: nút Gray được chọn, ảnh xám hoàn toàn
+      apDung("Gray");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #10151a;
+  color: #e6edf3;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.tieu-de {
+  margin: 0 0 6px;
+  font-size: 26px;
+  text-align: center;
+  color: #ffd54f;
+}
+
+.mo-ta {
+  margin: 0 0 24px;
+  font-size: 13px;
+  text-align: center;
+  color: #9aa7b1;
+}
+
+.khung-anh {
+  width: 480px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 30px 20px 22px;
+  box-sizing: border-box;
+  background: #1c2226;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.khung-anh img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.chu-nghe-thuat {
+  margin: 18px 0 0;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: bold;
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, #fff8dc 0%, #ffd54f 35%, #b8860b 55%, #ffe082 75%, #8d6e08 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 720px;
+  max-width: 100%;
+  margin: 24px auto 0;
+}
+
+.thanh-nut button {
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #e6edf3;
+  background: #2b343b;
+  border: 1px solid #3d474f;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.thanh-nut button:hover {
+  background: #3d474f;
+}
+
+.thanh-nut button.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+}
+
+.svg-loc {
+  position: absolute;
+}
