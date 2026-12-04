@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh lam thắng cảnh — Card, Modal &amp; Accordion</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="h3 fw-bold text-center mb-1">Danh lam thắng cảnh</h1>
+    <p class="text-center text-muted mb-4">Khám phá những điểm đến nổi tiếng nhất Việt Nam</p>
+
+    <!-- Lưới 3 thẻ địa danh -->
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/2-son-doong.jpg" class="card-img-top" alt="Hang Sơn Đoòng">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Hang Sơn Đoòng</h5>
+            <p class="card-text text-muted">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
+            <button type="button" class="btn btn-danger mt-auto" data-bs-toggle="modal" data-bs-target="#md"
+              data-ten="Hang Sơn Đoòng"
+              data-noidung="Lịch trình gợi ý: 4 ngày 3 đêm chinh phục Sơn Đoòng cùng đội ngũ hướng dẫn viên và porter chuyên nghiệp, khởi hành từ Phong Nha. Bạn sẽ trek qua Hang Én, cắm trại bên hố sụt và chiêm ngưỡng rừng nguyên sinh trong lòng hang. Giá vé tham khảo: khoảng 69.000.000đ/người (tour thám hiểm trọn gói, số lượng chỗ mỗi năm rất hạn chế).">Chi tiết</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/5-mekong.jpg" class="card-img-top" alt="Đồng bằng sông Cửu Long">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
+            <p class="card-text text-muted">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
+            <button type="button" class="btn btn-danger mt-auto" data-bs-toggle="modal" data-bs-target="#md"
+              data-ten="Đồng bằng sông Cửu Long"
+              data-noidung="Lịch trình gợi ý: 3 ngày 2 đêm từ Cần Thơ, dậy sớm đi chợ nổi Cái Răng, thăm miệt vườn trái cây và làng nghề truyền thống. Ngày cuối dạo bến Ninh Kiều, thưởng thức đờn ca tài tử bên sông Hậu. Giá vé tham khảo: từ 2.500.000đ/người cho tour trọn gói, vé thuyền chợ nổi khoảng 150.000đ/người.">Chi tiết</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/6-phong-nha.jpg" class="card-img-top" alt="Động Phong Nha">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Động Phong Nha</h5>
+            <p class="card-text text-muted">Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.</p>
+            <button type="button" class="btn btn-danger mt-auto" data-bs-toggle="modal" data-bs-target="#md"
+              data-ten="Động Phong Nha"
+              data-noidung="Lịch trình gợi ý: 1 ngày tham quan Vườn quốc gia Phong Nha - Kẻ Bàng, đi thuyền rồng ngược sông Son vào động, ngắm thạch nhũ lung linh và tìm hiểu lịch sử kháng chiến. Có thể kết hợp động Thiên Đường hoặc suối Nước Moọc nếu còn thời gian. Giá vé tham khảo: 150.000đ/người vào động, thuyền 550.000đ/chuyến (chở tối đa 12 khách).">Chi tiết</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Câu hỏi thường gặp -->
+    <div class="accordion mt-4" id="ac">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ac1"
+            aria-expanded="true" aria-controls="ac1">Kinh nghiệm du lịch</button>
+        </h2>
+        <div id="ac1" class="accordion-collapse collapse show" data-bs-parent="#ac">
+          <div class="accordion-body">Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ac2"
+            aria-expanded="false" aria-controls="ac2">Chi phí dự kiến</button>
+        </h2>
+        <div id="ac2" class="accordion-collapse collapse" data-bs-parent="#ac">
+          <div class="accordion-body">Chi phí trung bình từ 2.500.000đ đến 5.500.000đ/người.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại chi tiết -->
+  <div class="modal fade" id="md" tabindex="-1" aria-labelledby="mdTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mdTitle">Chi tiết địa danh</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body" id="mdBody">Chọn một địa danh để xem thông tin chi tiết.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Cập nhật tiêu đề và nội dung Modal theo nút "Chi tiết" vừa bấm
+    document.getElementById('md').addEventListener('show.bs.modal', function (event) {
+      var nut = event.relatedTarget;
+      if (!nut) return;
+      document.getElementById('mdTitle').textContent = nut.getAttribute('data-ten');
+      document.getElementById('mdBody').textContent = nut.getAttribute('data-noidung');
+    });
+  </script>
+</body>
+</html>
