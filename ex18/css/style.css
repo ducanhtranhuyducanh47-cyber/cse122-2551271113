@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #fffdf5;
+  color: #3e2723;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.trang-bai {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #E65100;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cot-bai p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* Chữ cái đầu rơi — chỉ áp dụng cho đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  color: #E65100;
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1;
+  float: left;
+  padding-right: 8px;
+}
+
+.cot-phai img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+
+aside {
+  margin-top: 28px;
+  padding: 16px 22px 20px;
+  border: 2px solid #2E7D32;
+  border-radius: 8px;
+  background: #f4fbf4;
+}
+
+aside h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-style: italic;
+  color: #2E7D32;
+}
+
+aside ul {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+
+aside li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+
+@media (max-width: 640px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+  }
+
+  aside ul {
+    columns: 1;
+  }
+}
