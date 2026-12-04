@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — Kiểm tra dữ liệu biểu mẫu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <form class="the-dk" id="form-dk" novalidate>
+    <h1>Đăng ký tài khoản</h1>
+    <p class="mo-ta">Điền đầy đủ thông tin bên dưới. Dữ liệu được kiểm tra ngay khi bạn gõ và khi bấm nút Đăng ký.</p>
+
+    <div class="truong">
+      <label for="ho-ten">Họ và tên</label>
+      <input type="text" id="ho-ten" name="ho-ten" placeholder="Ví dụ: Nguyễn Văn An">
+      <div class="tb" id="tb-ho-ten"></div>
+    </div>
+
+    <div class="truong">
+      <label for="email">Email</label>
+      <input type="text" id="email" name="email" placeholder="Ví dụ: an.nv@tlu.edu.vn">
+      <div class="tb" id="tb-email"></div>
+    </div>
+
+    <div class="truong">
+      <label for="mat-khau">Mật khẩu</label>
+      <input type="password" id="mat-khau" name="mat-khau" placeholder="Tối thiểu 6 ký tự">
+      <div class="tb" id="tb-mat-khau"></div>
+    </div>
+
+    <div class="truong">
+      <label for="xac-nhan">Xác nhận mật khẩu</label>
+      <input type="password" id="xac-nhan" name="xac-nhan" placeholder="Nhập lại mật khẩu ở trên">
+      <div class="tb" id="tb-xac-nhan"></div>
+    </div>
+
+    <button type="submit">Đăng ký</button>
+    <div class="thanh-cong" id="thanh-cong" hidden>✓ Đăng ký thành công! Tất cả thông tin đều hợp lệ.</div>
+  </form>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
