@@ -1,0 +1,60 @@
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #fdf6ec;
+  color: #4e342e;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.trang-dia-danh {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+  width: 960px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.cot-anh img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  color: #C9A227;
+  /* Bóng đổ kép tạo hiệu ứng nổi khối (embossed) */
+  text-shadow: 1px 1px 0 #fffbe6, 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.noi-dung {
+  padding: 16px 20px;
+  border: 2px dashed #E07B00;
+  border-radius: 8px;
+  background: #fffaf2;
+}
+
+.noi-dung p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.noi-dung p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: #d32f2f;
+}
+
+@media (max-width: 700px) {
+  .trang-dia-danh {
+    grid-template-columns: 1fr;
+  }
+}
