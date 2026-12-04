@@ -1,0 +1,8 @@
+/* Tinh chỉnh nhỏ cho form đăng ký CLB Bootstrap 5 — Bài 26 */
+body {
+  background-color: #f8f9fa;
+}
+
+.the-dang-ky {
+  max-width: 720px;
+}
