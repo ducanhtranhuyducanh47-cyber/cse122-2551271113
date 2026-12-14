@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- Two long arching leaves in background/sides -->
+  <!-- Left arching leaf -->
+  <path d="M64 105 C54 94 30 84 21 63 C18 56 18 45 22 36 C24 32 28 31 31 34 C33 37 34 43 35 49 C39 63 47 78 58 90 C60 92 62 95 64 97"
+        fill="#7fcfa3" stroke="#12432e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 36 C24 48 31 66 45 80"
+        stroke="#12432e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Right arching leaf -->
+  <path d="M64 105 C74 94 98 84 107 63 C110 56 110 45 106 36 C104 32 100 31 97 34 C95 37 94 43 93 49 C89 63 81 78 70 90 C68 92 66 95 64 97"
+        fill="#7fcfa3" stroke="#12432e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M107 36 C104 48 97 66 83 80"
+        stroke="#12432e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Central Corn Cob (Kernels Body) -->
+  <path d="M52 82 C48 70 48 48 51 34 C53 25 58 18 64 18 C70 18 75 25 77 34 C80 48 80 70 76 82 Z"
+        fill="#e8c964" stroke="#12432e" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Kernel Grid / Texture (clean stylized lines and dots) -->
+  <!-- Vertical dividing grooves -->
+  <path d="M59 21 C58 35 58 56 59 78" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M64 19 C64 35 64 56 64 80" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M69 21 C70 35 70 56 69 78" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Horizontal kernel segment arcs -->
+  <path d="M54 31 Q64 34 74 31" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M52 41 Q64 44 76 41" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M51 51 Q64 54 77 51" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M51 61 Q64 64 77 61" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M52 71 Q64 74 76 71" stroke="#c9a44a" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Stylized darker kernel dots / accents -->
+  <circle cx="61.5" cy="36" r="1.3" fill="#c9a44a"/>
+  <circle cx="66.5" cy="46" r="1.3" fill="#c9a44a"/>
+  <circle cx="61.5" cy="56" r="1.3" fill="#c9a44a"/>
+  <circle cx="66.5" cy="66" r="1.3" fill="#c9a44a"/>
+  <circle cx="56" cy="46" r="1.1" fill="#c9a44a"/>
+  <circle cx="72" cy="56" r="1.1" fill="#c9a44a"/>
+
+  <!-- Stem at base -->
+  <path d="M61 98 L61 110 C61 111.5 67 111.5 67 110 L67 98 Z"
+        fill="#22885a" stroke="#12432e" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Center-back husk wrap -->
+  <path d="M52 82 C56 94 61 99 64 100 C67 99 72 94 76 82 C72 88 67 91 64 91 C61 91 56 88 52 82 Z"
+        fill="#12432e"/>
+
+  <!-- Peeling Husk Leaves (Front/Sides) -->
+  <!-- Left peeling husk leaf -->
+  <path d="M64 99 C58 97 48 90 42 77 C36 65 37 50 33 42 C36 49 41 55 45 57 C48 59 50 56 50 52 C48 65 52 78 64 92 Z"
+        fill="#22885a" stroke="#12432e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M42 74 C44 65 47 58 48 54"
+        stroke="#12432e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Right peeling husk leaf -->
+  <path d="M64 99 C70 97 80 90 86 77 C92 65 91 50 95 42 C92 49 87 55 83 57 C80 59 78 56 78 52 C80 65 76 78 64 92 Z"
+        fill="#22885a" stroke="#12432e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M86 74 C84 65 81 58 80 54"
+        stroke="#12432e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Central lower husk overlap -->
+  <path d="M54 84 C56 92 60 97 64 99 C68 97 72 92 74 84 C70 89 67 91 64 91 C61 91 58 89 54 84 Z"
+        fill="#22885a" stroke="#12432e" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị hệ thống — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="admin" data-active="dashboard">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">AgriAcademy · Quản trị</div>
+        <h1>Quản trị hệ thống</h1>
+        <p class="sub">Tổng quan người dùng, đề tài và nội dung cần duyệt trong tuần.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="download" class="i"></i> Xuất báo cáo</button>
+        <button class="btn primary"><i data-lucide="shield-check" class="i"></i> Kiểm tra hệ thống</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat"><div class="label">Người dùng</div><div class="value">1.248</div><div class="trend"><i data-lucide="trending-up" class="i"></i> +48 trong tháng</div><div class="stat-ico"><i data-lucide="users" class="i"></i></div></div>
+      <div class="card stat amber"><div class="label">Đề tài BTL</div><div class="value">36</div><div class="trend" style="color:#9a6210"><i data-lucide="folder-kanban" class="i"></i> 16 còn trống</div><div class="stat-ico"><i data-lucide="folder-kanban" class="i"></i></div></div>
+      <div class="card stat blue"><div class="label">Chờ duyệt</div><div class="value">24</div><div class="trend" style="color:#35648f"><i data-lucide="clock" class="i"></i> 4 quá 48 giờ</div><div class="stat-ico"><i data-lucide="clipboard-check" class="i"></i></div></div>
+      <div class="card stat violet"><div class="label">Uptime 30 ngày</div><div class="value">99,9<small>%</small></div><div class="trend" style="color:#62519c"><i data-lucide="activity" class="i"></i> Ổn định</div><div class="stat-ico"><i data-lucide="activity" class="i"></i></div></div>
+    </div>
+
+    <div class="grid g-3-2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><div class="ico"><i data-lucide="chart-no-axes-combined" class="i"></i></div><h2>Người dùng hoạt động</h2></div>
+          <select class="select" style="width:auto;padding:5px 24px 5px 8px;font-size:9.5px"><option>7 ngày qua</option><option>30 ngày qua</option></select>
+        </div>
+        <div style="display:flex;gap:18px;margin-bottom:4px">
+          <div><div class="tiny muted">Tổng lượt truy cập</div><div style="font-size:20px;font-weight:800;letter-spacing:-.04em">8.642</div></div>
+          <div><div class="tiny muted">TB / ngày</div><div style="font-size:20px;font-weight:800;letter-spacing:-.04em">1.234</div></div>
+          <div><div class="tiny muted">Tăng trưởng</div><div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--green-700)">+12,4%</div></div>
+        </div>
+        <svg viewBox="0 0 560 150" style="width:100%;height:108px" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2fa36b" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#2fa36b" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#edf2e9" stroke-width="1">
+            <line x1="0" y1="30" x2="560" y2="30"/><line x1="0" y1="70" x2="560" y2="70"/><line x1="0" y1="110" x2="560" y2="110"/>
+          </g>
+          <path d="M0,112 C40,104 55,88 90,92 C125,96 140,70 175,76 C210,82 225,58 260,62 C295,66 310,48 345,54 C380,60 395,38 430,44 C465,50 480,26 515,32 C535,35 548,24 560,22 L560,150 L0,150 Z" fill="url(#area)"/>
+          <path d="M0,112 C40,104 55,88 90,92 C125,96 140,70 175,76 C210,82 225,58 260,62 C295,66 310,48 345,54 C380,60 395,38 430,44 C465,50 480,26 515,32 C535,35 548,24 560,22" fill="none" stroke="#2fa36b" stroke-width="2.2" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#2fa36b" stroke-width="2">
+            <circle cx="90" cy="92" r="3"/><circle cx="175" cy="76" r="3"/><circle cx="260" cy="62" r="3"/><circle cx="345" cy="54" r="3"/><circle cx="430" cy="44" r="3"/><circle cx="515" cy="32" r="3"/>
+          </g>
+        </svg>
+        <div class="between tiny muted" style="padding:0 2px"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="ico" style="background:var(--violet-100);color:#62519c"><i data-lucide="pie-chart" class="i"></i></div><h2>Phân bố vai trò</h2></div></div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="donut" style="background:conic-gradient(#2fa36b 0 72%, #dd9a32 72% 88%, #4d7fae 88% 97%, #7b6bb5 97% 100%)"><div class="donut-label"><b>1.248</b><span>tài khoản</span></div></div>
+          <div style="flex:1">
+            <div class="list-row" style="padding:5px 0"><span class="pill" style="width:8px;height:8px;padding:0;border-radius:2px"></span><div class="tx grow"><b>Sinh viên</b></div><span class="small strong">898 · 72%</span></div>
+            <div class="list-row" style="padding:5px 0"><span class="pill amber" style="width:8px;height:8px;padding:0;border-radius:2px"></span><div class="tx grow"><b>Giảng viên</b></div><span class="small strong">200 · 16%</span></div>
+            <div class="list-row" style="padding:5px 0"><span class="pill blue" style="width:8px;height:8px;padding:0;border-radius:2px"></span><div class="tx grow"><b>Khách</b></div><span class="small strong">112 · 9%</span></div>
+            <div class="list-row" style="padding:5px 0"><span class="pill violet" style="width:8px;height:8px;padding:0;border-radius:2px"></span><div class="tx grow"><b>Quản trị</b></div><span class="small strong">38 · 3%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-2-1">
+      <div class="card flush">
+        <div class="card-head" style="padding:14px 16px 0;margin-bottom:6px"><div class="card-title"><div class="ico" style="background:var(--amber-100);color:#a56b14"><i data-lucide="clipboard-check" class="i"></i></div><h2>Nội dung chờ duyệt</h2></div><a class="btn ghost sm" href="admin-pest-management.html">Xem tất cả <i data-lucide="arrow-right" class="i"></i></a></div>
+        <table class="table">
+          <thead><tr><th>Nội dung</th><th>Người gửi</th><th>Loại</th><th>Thời gian</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Sâu cuốn lá nhỏ — hồ sơ mới</b></td><td>Nguyễn Đình Sang</td><td><span class="pill blue">Sâu bệnh</span></td><td>2 giờ trước</td><td><button class="btn sm">Duyệt</button></td></tr>
+            <tr><td><b>Bệnh mốc sương cà chua</b></td><td>Trần Huy Đức An</td><td><span class="pill blue">Sâu bệnh</span></td><td>5 giờ trước</td><td><button class="btn sm">Duyệt</button></td></tr>
+            <tr><td><b>Hồ sơ cây Lúa — cập nhật</b></td><td>Lưu Hồng Đức</td><td><span class="pill">Cây trồng</span></td><td>Hôm qua</td><td><button class="btn sm">Duyệt</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Hoạt động gần đây</h2><span class="tiny muted">Log</span></div>
+        <div class="list-row"><div class="ic"><i data-lucide="user-plus" class="i"></i></div><div class="tx"><b>Thêm 12 sinh viên mới</b><span>09:42 · Quản trị viên</span></div></div>
+        <div class="list-row"><div class="ic amber"><i data-lucide="check" class="i"></i></div><div class="tx"><b>Duyệt hồ sơ sâu bệnh</b><span>08:15 · TS. Nguyễn Thị Mai</span></div></div>
+        <div class="list-row"><div class="ic blue"><i data-lucide="server" class="i"></i></div><div class="tx"><b>Sao lưu dữ liệu thành công</b><span>02:00 · Hệ thống</span></div></div>
+        <div class="list-row"><div class="ic red"><i data-lucide="alert-triangle" class="i"></i></div><div class="tx"><b>3 tài khoản bị khóa</b><span>Hôm qua · Bảo mật</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan sinh viên — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="student" data-active="dashboard">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Thứ Hai, 14/12/2026</div>
+        <h1>Xin chào, Đức An 👋</h1>
+        <p class="sub">Bạn có <b style="color:var(--green-700)">3 việc cần làm</b> hôm nay và 2 mùa vụ đang theo dõi.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="calendar-days" class="i"></i> Xem lịch</button>
+        <button class="btn primary"><i data-lucide="plus" class="i"></i> Thêm nhật ký</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat">
+        <div class="label">Tiến độ học phần</div>
+        <div class="value">68<small>%</small></div>
+        <div class="trend"><i data-lucide="trending-up" class="i"></i> +6% tuần này</div>
+        <div class="stat-ico"><i data-lucide="graduation-cap" class="i"></i></div>
+      </div>
+      <div class="card stat amber">
+        <div class="label">Điểm quá trình</div>
+        <div class="value">7,4<small>/10</small></div>
+        <div class="trend" style="color:#9a6210"><i data-lucide="star" class="i"></i> Xếp loại Khá</div>
+        <div class="stat-ico"><i data-lucide="award" class="i"></i></div>
+      </div>
+      <div class="card stat blue">
+        <div class="label">Chuỗi học tập</div>
+        <div class="value">12<small> ngày</small></div>
+        <div class="trend" style="color:#35648f"><i data-lucide="flame" class="i"></i> Kỷ lục 18 ngày</div>
+        <div class="stat-ico"><i data-lucide="flame" class="i"></i></div>
+      </div>
+      <div class="card stat violet">
+        <div class="label">Bài tập hoàn thành</div>
+        <div class="value">24<small>/30</small></div>
+        <div class="trend" style="color:#62519c"><i data-lucide="check" class="i"></i> 6 bài sắp tới hạn</div>
+        <div class="stat-ico"><i data-lucide="clipboard-check" class="i"></i></div>
+      </div>
+    </div>
+
+    <div class="grid g-2-1">
+      <div class="grid" style="gap:14px">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><div class="ico"><i data-lucide="calendar-range" class="i"></i></div><h2>Mùa vụ đang theo dõi</h2></div>
+            <a class="btn ghost sm" href="student-season-calendar.html">Xem lịch <i data-lucide="arrow-right" class="i"></i></a>
+          </div>
+          <div class="list-row">
+            <div class="ic">🌾</div>
+            <div class="tx grow">
+              <div class="between"><b>Lúa — Đông Xuân 2026</b><span class="pill">Đang chăm sóc</span></div>
+              <span>Đồng bằng sông Hồng · Gieo 10/02 · Còn 42 ngày thu hoạch</span>
+              <div class="progress" style="margin-top:6px"><span style="width:64%"></span></div>
+            </div>
+            <div class="right"><b>64%</b><span>tiến độ</span></div>
+          </div>
+          <div class="list-row">
+            <div class="ic amber">🍅</div>
+            <div class="tx grow">
+              <div class="between"><b>Cà chua — Thu Đông 2026</b><span class="pill amber">Bón phân</span></div>
+              <span>Đồng bằng sông Hồng · Gieo 05/09 · Còn 18 ngày thu hoạch</span>
+              <div class="progress amber" style="margin-top:6px"><span style="width:82%"></span></div>
+            </div>
+            <div class="right"><b>82%</b><span>tiến độ</span></div>
+          </div>
+          <div class="list-row" style="border-top:1px dashed var(--line);margin-top:2px;padding-top:9px">
+            <div class="ic blue">🌽</div>
+            <div class="tx grow"><b>Ngô — Xuân Hè 2027</b><span>Chưa bắt đầu · Dự kiến gieo 15/01/2027</span></div>
+            <button class="btn sm soft">Lập lịch</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><div class="ico"><i data-lucide="list-checks" class="i"></i></div><h2>Việc cần làm hôm nay</h2></div>
+            <span class="pill amber">3 việc</span>
+          </div>
+          <div class="list-row">
+            <div class="ic" style="background:var(--blue-100);color:var(--blue)"><i data-lucide="clipboard-check" class="i"></i></div>
+            <div class="tx grow"><b>Hoàn thành bài tập chẩn đoán sâu bệnh</b><span>Hạn 16:00 hôm nay · Bài 21</span></div>
+            <button class="btn sm primary">Làm bài</button>
+          </div>
+          <div class="list-row">
+            <div class="ic amber"><i data-lucide="droplets" class="i"></i></div>
+            <div class="tx grow"><b>Ghi nhật ký bón phân cho Cà chua</b><span>Đã 3 ngày chưa cập nhật</span></div>
+            <button class="btn sm">Ghi ngay</button>
+          </div>
+          <div class="list-row">
+            <div class="ic"><i data-lucide="book-open" class="i"></i></div>
+            <div class="tx grow"><b>Đọc bài “Phòng trừ sâu cuốn lá”</b><span>12 phút · Chương 4</span></div>
+            <button class="btn sm">Đọc</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="gap:14px">
+        <div class="card" style="text-align:center">
+          <div class="between" style="text-align:left">
+            <div>
+              <div class="eyebrow">Vụ hiện tại</div>
+              <h2 style="font-size:13px">Lúa Đông Xuân</h2>
+            </div>
+            <span class="pill">64%</span>
+          </div>
+          <div style="display:flex;justify-content:center;margin:10px 0 8px">
+            <div class="donut" style="background:conic-gradient(var(--green-500) 0 64%, #e8efe3 64% 100%)">
+              <div class="donut-label"><b>64%</b><span>hoàn thành</span></div>
+            </div>
+          </div>
+          <div class="between small muted" style="border-top:1px solid #eef2ea;padding-top:8px">
+            <span>Giai đoạn hiện tại</span><b style="color:var(--green-700)">Bón phân</b>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:9px">
+            <span class="tag">🌤 24°C</span><span class="tag">💧 78%</span><span class="tag">🌱 42 ngày</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Hoạt động gần đây</h2>
+            <a class="tiny strong" style="color:var(--green-700)" href="student-crop-journal.html">Tất cả</a>
+          </div>
+          <div class="list-row">
+            <div class="ic"><i data-lucide="notebook-pen" class="i"></i></div>
+            <div class="tx"><b>Đã ghi nhật ký tưới nước</b><span>Hôm nay · 07:30 · Lúa</span></div>
+          </div>
+          <div class="list-row">
+            <div class="ic amber"><i data-lucide="bug" class="i"></i></div>
+            <div class="tx"><b>Chẩn đoán sâu cuốn lá</b><span>Hôm qua · 16:10 · Lúa</span></div>
+          </div>
+          <div class="list-row">
+            <div class="ic blue"><i data-lucide="book-open" class="i"></i></div>
+            <div class="tx"><b>Hoàn thành bài giảng</b><span>13/12 · Kỹ thuật cấy lúa</span></div>
+          </div>
+          <div class="quote" style="margin-top:8px">
+            <b>Mẹo:</b> Ghi nhật ký đều đặn giúp bạn đối chiếu tiến trình chăm sóc với tiêu chuẩn kỹ thuật.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

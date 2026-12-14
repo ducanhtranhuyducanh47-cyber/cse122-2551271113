@@ -1,0 +1,15 @@
+[
+  { "no": "00", "key": "cover", "id": null, "label": "Cover & Design system", "width": 1440, "height": 900, "live": "kombai-v2/live/00-cover.html" },
+  { "no": "01", "key": "dashboard", "id": "var_df1c5c4965c9", "label": "Tổng quan vụ", "width": 1440, "height": 1000, "live": "kombai-v2/live/01-dashboard.html" },
+  { "no": "02", "key": "season-calendar", "id": "var_c971f73b407e", "label": "Lịch mùa vụ — Timeline 2026", "width": 1440, "height": 1000, "live": "kombai-v2/live/02-season-calendar.html" },
+  { "no": "03", "key": "crop-journal", "id": "var_b34b23b236e0", "label": "Nhật ký canh tác", "width": 1440, "height": 1000, "live": "kombai-v2/live/03-crop-journal.html" },
+  { "no": "04", "key": "pest-diagnose", "id": "var_4fdb31f9c04a", "label": "Chẩn đoán sâu bệnh", "width": 1440, "height": 1000, "live": "kombai-v2/live/04-pest-diagnose.html" },
+  { "no": "05", "key": "states", "id": "var_ecdeab252db8", "label": "Trạng thái thành phần", "width": 1440, "height": 1000, "live": "kombai-v2/live/05-states.html" },
+  { "no": "06", "key": "mobile-week", "id": "var_2783b30d0237", "label": "Mobile — Lịch mùa vụ (tuần)", "width": 390, "height": 844, "live": "kombai-v2/live/06-mobile-week.html" },
+  { "no": "07", "key": "mobile-stage-detail", "id": "var_b7058d04e95c", "label": "Mobile — Chi tiết giai đoạn", "width": 390, "height": 844, "live": "kombai-v2/live/07-mobile-stage-detail.html" },
+  { "no": "08", "key": "teacher-overview", "id": "var_1edc42a0152d", "label": "Giảng viên — Tổng quan lớp CSE122", "width": 1440, "height": 1000, "live": "kombai-v2/live/08-teacher-overview.html" },
+  { "no": "09", "key": "teacher-review", "id": "var_4dab7637bf98", "label": "Giảng viên — Duyệt nhật ký & chấm bài", "width": 1440, "height": 1000, "live": "kombai-v2/live/09-teacher-review.html" },
+  { "no": "10", "key": "admin-content", "id": "var_cdc079ab1d6b", "label": "Quản trị — Nội dung & người dùng", "width": 1440, "height": 1000, "live": "kombai-v2/live/10-admin-content.html" },
+  { "no": "11", "key": "visitor-public", "id": "var_6b4dfbe8a6b3", "label": "Khách — Trang công khai khoá học", "width": 1440, "height": 1000, "live": "kombai-v2/live/11-visitor-public.html" },
+  { "no": "12", "key": "visitor-library", "id": "var_c544657fbc92", "label": "Khách — Thư viện cây trồng & sâu bệnh", "width": 1440, "height": 1000, "live": "kombai-v2/live/12-visitor-library.html" }
+]

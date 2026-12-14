@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-visitor-library</title>
+</head>
+<body>
+<style>
+@import url('assets/tabler/tabler-icons.min.css');
+@import url('assets/fonts/be-vietnam-pro.css');
+:root{
+  --bg:#f2f5ee; --surface:#fff; --surface-2:#f8faf5;
+  --ink:#12261b; --ink-2:#3a4e42; --muted:#6b7d71; --muted-2:#8c9d92;
+  --line:#e4ead9; --line-2:#eef2e7; --line-strong:#d5dfc8;
+  --g900:#103a29; --g800:#154a33; --g700:#1a6642; --g600:#22885a; --g500:#33a86f; --g100:#dff2e6; --g50:#f0f9f3;
+  --amber:#d99a2b; --amber-700:#8a5a0c; --amber-100:#fbeed3;
+  --red:#b7472f; --red-100:#fbe7e2; --blue:#37618f; --blue-100:#e6eff7;
+  --shadow-sm:0 1px 2px rgba(13,38,26,.05), 0 10px 26px rgba(13,38,26,.045);
+  --sh-md:0 20px 48px rgba(13,38,26,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.page{height:1000px;display:flex;flex-direction:column;overflow:hidden}
+.pub{height:68px;flex:0 0 68px;display:flex;align-items:center;gap:26px;padding:0 48px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand-p{display:flex;align-items:center;gap:10px}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#0a2417;font-size:19px;
+  background:linear-gradient(145deg,#9be7bb 0%,#4fbb82 58%,#f0c766 100%);box-shadow:0 6px 16px rgba(26,102,66,.2)}
+.bname-p{font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.bsub-p{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:3px;font-weight:600}
+.pnav{display:flex;gap:4px;margin-left:14px}
+.pnav a{font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:8px}
+.pnav a.on{color:var(--g800);background:var(--g100)}
+.pacts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border-radius:10px;
+  border:1px solid var(--line-strong);background:#fff;font-size:13px;font-weight:600;color:#2d4136;white-space:nowrap}
+.btn .ti{font-size:15px}
+.btn.pri{background:var(--g700);border-color:var(--g700);color:#fff;box-shadow:0 1px 2px rgba(13,38,26,.2),0 10px 22px rgba(26,102,66,.22)}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px;gap:5px}
+.btn.block{width:100%}
+.wrap{flex:1;min-height:0;padding:22px 48px 18px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.04em;font-weight:800}
+.meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0}
+.micro{font-size:11.5px;color:var(--muted-2)}
+.num{font-variant-numeric:tabular-nums}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip.on{background:var(--g100);color:var(--g800)}
+.chip.done{background:#eef1ea;color:#5b6e62}
+.chip.due{background:var(--amber-100);color:var(--amber-700)}
+.chip.over{background:var(--red-100);color:var(--red)}
+.chip.info{background:var(--blue-100);color:var(--blue)}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* filters */
+.filters{display:flex;align-items:center;gap:8px;padding:9px 12px}
+.fg{display:flex;align-items:center;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.fg span{font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:7px}
+.fg span.on{background:#fff;color:var(--g800);box-shadow:0 1px 2px rgba(13,38,26,.08)}
+.fsel{height:34px;padding:0 30px 0 11px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;font-size:12.5px;font-weight:600;color:#33503f;
+  appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7b8d81 50%),linear-gradient(135deg,#7b8d81 50%,transparent 50%);
+  background-position:calc(100% - 14px) 53%,calc(100% - 9px) 53%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;width:280px;height:34px;padding:0 11px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.search .ti{font-size:15px;color:#7c8d81}
+
+/* grid */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 428px;gap:16px;flex:1;min-height:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+.crop{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 15px;display:flex;flex-direction:column;min-height:0}
+.crop.on{border-color:#a9dcbe;box-shadow:inset 0 0 0 1.5px #bfe3cd,var(--shadow-sm);background:#fbfefb}
+.crop .top{display:flex;gap:11px;align-items:center}
+.cr-icon{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:linear-gradient(150deg,#f4faf1,#e8f3df);display:grid;place-items:center;border:1px solid #e2ecd9}
+.cr-icon img{width:38px;height:38px}
+.cr-icon .ti{font-size:22px;color:var(--g700)}
+.crop .nm{font-size:13.5px;font-weight:700;display:block}
+.crop .latin{font-size:10.5px;color:var(--muted-2);font-style:italic;margin-top:2px;display:block}
+.fields{display:flex;flex-wrap:wrap;gap:0 8px;font-size:11.5px;color:var(--muted);margin-top:10px;align-items:center}
+.fields b{color:var(--ink-2);font-weight:600}
+.fields .sep{width:3px;height:3px;border-radius:50%;background:#ccd7ce}
+.crop .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.seasons{display:flex;gap:4px}
+.seasons span{font-size:10px;font-weight:600;color:#4f6357;background:var(--surface-2);border:1px solid var(--line-2);border-radius:5px;padding:2px 5px}
+.seasons span.now{background:var(--g100);border-color:#bfe3cd;color:var(--g800)}
+.crop .more{font-size:11.5px;font-weight:700;color:var(--g700);display:inline-flex;align-items:center;gap:3px}
+.crop .more .ti{font-size:12px}
+
+/* pest strip */
+.pests{padding:0;overflow:hidden}
+.p-row{display:flex;align-items:center;gap:10px;padding:9px 15px;border-top:1px solid var(--line-2)}
+.p-row:first-of-type{border-top:0}
+.p-row .ico{width:24px;height:24px;flex:0 0 24px;border-radius:7px;background:#f3f6ee;display:grid;place-items:center;font-size:13px;color:#7a8b7f}
+.p-row .tx{flex:1;min-width:0}
+.p-row .t1{font-size:12px;font-weight:600}
+.p-row .t2{font-size:10.5px;color:var(--muted);margin-top:1px}
+/* detail */
+.detail{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.d-head{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 14px;border-bottom:1px solid var(--line-2)}
+.d-head .cr-icon{width:52px;height:52px;flex:0 0 52px}
+.d-head .cr-icon img{width:42px;height:42px}
+.d-name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.d-latin{font-size:11px;color:var(--muted-2);font-style:italic;margin-top:3px}
+.d-body{padding:0 18px 14px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--muted)}
+.kv:last-of-type{border-bottom:0}
+.kv b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.sec-t{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin:14px 0 8px}
+.mini-cal{border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.mc-head{display:grid;grid-template-columns:repeat(6,1fr);background:#fbfcf8;border-bottom:1px solid var(--line-2)}
+.mc-head div{text-align:center;font-size:9.5px;font-weight:700;color:var(--muted-2);padding:5px 0;border-left:1px solid var(--line-2)}
+.mc-head div:first-child{border-left:0}
+.mc-lane{position:relative;height:30px;background-image:repeating-linear-gradient(to right,var(--line-2) 0 1px,transparent 1px 16.6666%)}
+.mc-bar{position:absolute;top:9px;height:12px;border-radius:4px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.mc-foot{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line-2);background:#fbfcf8;font-variant-numeric:tabular-nums}
+.pest-list{margin-top:2px}
+.pl{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px dashed #e8eee4}
+.pl:last-child{border-bottom:0}
+.pl img{width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid #e3e9dc}
+.pl .tx{flex:1;min-width:0}
+.pl .t1{font-size:12.5px;font-weight:600}
+.pl .t2{font-size:10.5px;color:var(--muted);margin-top:1px}
+.lock{margin:auto 18px 16px;padding:12px;border-radius:11px;background:var(--g50);border:1px solid #d8eede}
+.lock b{font-size:12.5px;display:block;color:var(--g800)}
+.lock span{font-size:11.5px;color:#4c6b58;display:block;margin-top:3px;line-height:1.5}
+.lock .btn{margin-top:9px}
+</style>
+<div class="page" data-kid="1" data-name="page layout container">
+<header class="pub" data-kid="1-1" data-name="top header bar">
+<div class="brand-p" data-kid="1-1-1" data-name="brand logo group">
+<div class="mark" data-kid="1-1-1-1" data-name="gradient logo mark tile"><i class="ti ti-sprout" data-kid="1-1-1-1-1" data-name="sprout brand icon"></i></div>
+<div data-kid="1-1-1-2" data-name="brand text block"><div class="bname-p" data-kid="1-1-1-2-1" data-name="brand name text">AgriAcademy</div><div class="bsub-p" data-kid="1-1-1-2-2" data-name="brand subtitle text">Nông nghiệp · CSE122</div></div>
+</div>
+<nav class="pnav" data-kid="1-1-2" data-name="main navigation bar">
+<a data-kid="1-1-2-1" data-name="navigation link">Khoá học</a>
+<a data-kid="1-1-2-2" data-name="navigation link">Lịch mùa vụ</a>
+<a class="on" data-kid="1-1-2-3" data-name="active navigation link">Thư viện cây trồng</a>
+<a data-kid="1-1-2-4" data-name="navigation link">Về môn học</a>
+</nav>
+<div class="pacts" data-kid="1-1-3" data-name="header action buttons">
+<button class="btn" data-kid="1-1-3-1" data-name="login button">Đăng nhập</button>
+<button class="btn pri" data-kid="1-1-3-2" data-name="primary get-started button">Bắt đầu học <i class="ti ti-arrow-right" data-kid="1-1-3-2-1" data-name="arrow-right icon"></i></button>
+</div>
+</header>
+<div class="wrap" data-kid="1-2" data-name="main content wrapper">
+<div class="page-head" data-kid="1-2-1" data-name="page header bar">
+<div data-kid="1-2-1-1" data-name="page title block">
+<h1 data-kid="1-2-1-1-1" data-name="page headline text">Thư viện cây trồng &amp; sâu bệnh</h1>
+<div class="meta num" data-kid="1-2-1-1-2" data-name="page meta summary text">6 cây trồng · 28 sâu bệnh · 3 vụ mùa · Cập nhật 16/03/2026</div>
+</div>
+<button class="btn pri" data-kid="1-2-1-2" data-name="call-to-action button, lock content"><i class="ti ti-lock-open" data-kid="1-2-1-2-1" data-name="lock-open icon"></i>Đăng nhập để xem đầy đủ</button>
+</div>
+<div class="panel filters" data-kid="1-2-2" data-name="filters toolbar">
+<div class="fg" data-kid="1-2-2-1" data-name="tab filter group"><span class="on" data-kid="1-2-2-1-1" data-name="active tab (crops)">Cây trồng</span><span data-kid="1-2-2-1-2" data-name="tab (pests)">Sâu bệnh</span></div>
+<select class="fsel" data-kid="1-2-2-2" data-name="season filter dropdown"><option data-kid="1-2-2-2-1" data-name="filter option">Tất cả vụ</option><option data-kid="1-2-2-2-2" data-name="filter option">Đông Xuân</option><option data-kid="1-2-2-2-3" data-name="filter option">Thu Đông</option><option data-kid="1-2-2-2-4" data-name="filter option">Xuân Hè</option></select>
+<select class="fsel" data-kid="1-2-2-3" data-name="region filter dropdown"><option data-kid="1-2-2-3-1" data-name="filter option">Đồng bằng sông Hồng</option><option data-kid="1-2-2-3-2" data-name="filter option">Trung du miền núi</option></select>
+<div class="search" data-kid="1-2-2-4" data-name="search field"><i class="ti ti-search" data-kid="1-2-2-4-1" data-name="search icon"></i><span data-kid="1-2-2-4-2" data-name="search placeholder text">Tìm cây trồng hoặc sâu bệnh</span></div>
+</div>
+<div class="main" data-kid="1-2-3" data-name="two-column content grid">
+<div data-kid="1-2-3-1" data-name="left content column" style="display:flex;flex-direction:column;gap:14px;min-height:0">
+<div class="grid" data-kid="1-2-3-1-1" data-name="crops grid">
+<div class="crop on" data-kid="1-2-3-1-1-1" data-name="selected crop card">
+<div class="top" data-kid="1-2-3-1-1-1-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-1-1-1" data-name="crop icon tile"><img alt="Lúa" data-kid="1-2-3-1-1-1-1-1-1" data-name="crop icon image" src="assets/crop-lua.svg"/></span>
+<div data-kid="1-2-3-1-1-1-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-1-1-2-1" data-name="crop common name">Lúa</span><span class="latin" data-kid="1-2-3-1-1-1-1-2-2" data-name="crop scientific name">Oryza sativa</span></div>
+<span class="chip on" data-kid="1-2-3-1-1-1-1-3" data-name="selected status chip" style="margin-left:auto"><span class="dot" data-kid="1-2-3-1-1-1-1-3-1" data-name="status dot"></span>Đang chọn</span>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-1-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-1-2-1" data-name="planting date field">Gieo <b data-dynamic="true" data-kid="1-2-3-1-1-1-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">20/01</b></span><span class="sep" data-kid="1-2-3-1-1-1-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-1-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-1-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">25/05</b></span><span class="sep" data-kid="1-2-3-1-1-1-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-1-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-1-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">125</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-1-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-1-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-1-3-1-1" data-name="current season tag">Đông Xuân</span><span data-kid="1-2-3-1-1-1-3-1-2" data-name="season tag">Mùa</span></div>
+<span class="more" data-kid="1-2-3-1-1-1-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-1-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+<div class="crop" data-kid="1-2-3-1-1-2" data-name="crop card (tomato)">
+<div class="top" data-kid="1-2-3-1-1-2-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-2-1-1" data-name="crop icon tile"><img alt="Cà chua" data-kid="1-2-3-1-1-2-1-1-1" data-name="crop icon image" src="assets/crop-cachua.svg"/></span>
+<div data-kid="1-2-3-1-1-2-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-2-1-2-1" data-name="crop common name">Cà chua</span><span class="latin" data-kid="1-2-3-1-1-2-1-2-2" data-name="crop scientific name">Solanum lycopersicum</span></div>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-2-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-2-2-1" data-name="planting date field">Trồng <b data-dynamic="true" data-kid="1-2-3-1-1-2-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">25/09</b></span><span class="sep" data-kid="1-2-3-1-1-2-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-2-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-2-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">25/03</b></span><span class="sep" data-kid="1-2-3-1-1-2-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-2-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-2-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">181</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-2-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-2-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-2-3-1-1" data-name="current season tag">Thu Đông</span><span data-kid="1-2-3-1-1-2-3-1-2" data-name="season tag">Xuân Hè</span></div>
+<span class="more" data-kid="1-2-3-1-1-2-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-2-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+<div class="crop" data-kid="1-2-3-1-1-3" data-name="crop card (corn)">
+<div class="top" data-kid="1-2-3-1-1-3-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-3-1-1" data-name="crop icon tile"><img alt="Ngô" data-kid="1-2-3-1-1-3-1-1-1" data-name="crop icon image" src="assets/crop-ngo.svg"/></span>
+<div data-kid="1-2-3-1-1-3-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-3-1-2-1" data-name="crop common name">Ngô</span><span class="latin" data-kid="1-2-3-1-1-3-1-2-2" data-name="crop scientific name">Zea mays</span></div>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-3-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-3-2-1" data-name="planting date field">Gieo <b data-dynamic="true" data-kid="1-2-3-1-1-3-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">05/03</b></span><span class="sep" data-kid="1-2-3-1-1-3-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-3-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-3-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">20/06</b></span><span class="sep" data-kid="1-2-3-1-1-3-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-3-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-3-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">107</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-3-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-3-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-3-3-1-1" data-name="current season tag">Xuân Hè</span><span data-kid="1-2-3-1-1-3-3-1-2" data-name="season tag">Thu Đông</span></div>
+<span class="more" data-kid="1-2-3-1-1-3-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-3-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+<div class="crop" data-kid="1-2-3-1-1-4" data-name="crop card (cabbage)">
+<div class="top" data-kid="1-2-3-1-1-4-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-4-1-1" data-name="crop icon tile"><i class="ti ti-leaf" data-kid="1-2-3-1-1-4-1-1-1" data-name="leaf icon"></i></span>
+<div data-kid="1-2-3-1-1-4-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-4-1-2-1" data-name="crop common name">Cải bắp</span><span class="latin" data-kid="1-2-3-1-1-4-1-2-2" data-name="crop scientific name">Brassica oleracea</span></div>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-4-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-4-2-1" data-name="planting date field">Trồng <b data-dynamic="true" data-kid="1-2-3-1-1-4-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">20/10</b></span><span class="sep" data-kid="1-2-3-1-1-4-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-4-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-4-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">25/01</b></span><span class="sep" data-kid="1-2-3-1-1-4-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-4-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-4-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">97</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-4-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-4-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-4-3-1-1" data-name="current season tag">Đông</span><span data-kid="1-2-3-1-1-4-3-1-2" data-name="season tag">Xuân Hè</span></div>
+<span class="more" data-kid="1-2-3-1-1-4-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-4-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+<div class="crop" data-kid="1-2-3-1-1-5" data-name="crop card (potato)">
+<div class="top" data-kid="1-2-3-1-1-5-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-5-1-1" data-name="crop icon tile"><i class="ti ti-plant" data-kid="1-2-3-1-1-5-1-1-1" data-name="plant icon"></i></span>
+<div data-kid="1-2-3-1-1-5-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-5-1-2-1" data-name="crop common name">Khoai tây</span><span class="latin" data-kid="1-2-3-1-1-5-1-2-2" data-name="crop scientific name">Solanum tuberosum</span></div>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-5-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-5-2-1" data-name="planting date field">Trồng <b data-dynamic="true" data-kid="1-2-3-1-1-5-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">05/11</b></span><span class="sep" data-kid="1-2-3-1-1-5-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-5-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-5-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">15/02</b></span><span class="sep" data-kid="1-2-3-1-1-5-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-5-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-5-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">102</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-5-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-5-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-5-3-1-1" data-name="current season tag">Đông</span></div>
+<span class="more" data-kid="1-2-3-1-1-5-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-5-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+<div class="crop" data-kid="1-2-3-1-1-6" data-name="crop card (soybean)">
+<div class="top" data-kid="1-2-3-1-1-6-1" data-name="crop card header">
+<span class="cr-icon" data-kid="1-2-3-1-1-6-1-1" data-name="crop icon tile"><i class="ti ti-flower" data-kid="1-2-3-1-1-6-1-1-1" data-name="flower icon"></i></span>
+<div data-kid="1-2-3-1-1-6-1-2" data-name="crop name block"><span class="nm" data-kid="1-2-3-1-1-6-1-2-1" data-name="crop common name">Đậu tương</span><span class="latin" data-kid="1-2-3-1-1-6-1-2-2" data-name="crop scientific name">Glycine max</span></div>
+</div>
+<div class="fields" data-kid="1-2-3-1-1-6-2" data-name="crop schedule fields">
+<span data-kid="1-2-3-1-1-6-2-1" data-name="planting date field">Gieo <b data-dynamic="true" data-kid="1-2-3-1-1-6-2-1-1" data-name="planting date value" data-reason="date rewritten by seasonal/date script">10/02</b></span><span class="sep" data-kid="1-2-3-1-1-6-2-2" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-6-2-3" data-name="harvest date field">Thu hoạch <b data-dynamic="true" data-kid="1-2-3-1-1-6-2-3-1" data-name="harvest date value" data-reason="date rewritten by seasonal/date script">20/05</b></span><span class="sep" data-kid="1-2-3-1-1-6-2-4" data-name="field separator dot"></span>
+<span data-kid="1-2-3-1-1-6-2-5" data-name="duration field"><b class="num" data-dynamic="true" data-kid="1-2-3-1-1-6-2-5-1" data-name="duration value" data-reason="value computed and rewritten by script">99</b> ngày</span>
+</div>
+<div class="foot" data-kid="1-2-3-1-1-6-3" data-name="crop card footer">
+<div class="seasons" data-kid="1-2-3-1-1-6-3-1" data-name="season tags"><span class="now" data-kid="1-2-3-1-1-6-3-1-1" data-name="current season tag">Đông Xuân</span><span data-kid="1-2-3-1-1-6-3-1-2" data-name="season tag">Xuân Hè</span></div>
+<span class="more" data-kid="1-2-3-1-1-6-3-2" data-name="details link">Chi tiết <i class="ti ti-arrow-right" data-kid="1-2-3-1-1-6-3-2-1" data-name="arrow-right icon"></i></span>
+</div>
+</div>
+</div>
+<section class="panel pests" data-kid="1-2-3-1-2" data-name="pests panel">
+<div data-kid="1-2-3-1-2-1" data-name="pests panel header" style="display:flex;align-items:center;justify-content:space-between;padding:11px 15px">
+<h2 class="h2" data-kid="1-2-3-1-2-1-1" data-name="pests panel title">Sâu bệnh phổ biến trong vụ</h2>
+<span class="micro num" data-dynamic="true" data-kid="1-2-3-1-2-1-2" data-name="pests count text" data-reason="count text replaced by script on filter change">4 / 28</span>
+</div>
+<div class="p-row" data-kid="1-2-3-1-2-2" data-name="pest row">
+<span class="ico" data-kid="1-2-3-1-2-2-1" data-name="pest icon tile"><i class="ti ti-bug" data-kid="1-2-3-1-2-2-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-1-2-2-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-1-2-2-2-1" data-name="pest name">Sâu cuốn lá nhỏ</div><div class="t2" data-kid="1-2-3-1-2-2-2-2" data-name="pest detail text">Lá · lúa Đông Xuân · ngưỡng 0,5 con/khóm</div></div>
+<span class="chip due" data-kid="1-2-3-1-2-2-3" data-name="severity chip (high)">Mức cao</span>
+</div>
+<div class="p-row" data-kid="1-2-3-1-2-3" data-name="pest row">
+<span class="ico" data-kid="1-2-3-1-2-3-1" data-name="pest icon tile"><i class="ti ti-bug" data-kid="1-2-3-1-2-3-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-1-2-3-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-1-2-3-2-1" data-name="pest name">Bệnh đạo ôn</div><div class="t2" data-kid="1-2-3-1-2-3-2-2" data-name="pest detail text">Lá, bông · lúa Đông Xuân · vết hình thoi</div></div>
+<span class="chip over" data-kid="1-2-3-1-2-3-3" data-name="severity chip (over)">Mức cao</span>
+</div>
+<div class="p-row" data-kid="1-2-3-1-2-4" data-name="pest row">
+<span class="ico" data-kid="1-2-3-1-2-4-1" data-name="pest icon tile"><i class="ti ti-bug" data-kid="1-2-3-1-2-4-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-1-2-4-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-1-2-4-2-1" data-name="pest name">Bọ trĩ</div><div class="t2" data-kid="1-2-3-1-2-4-2-2" data-name="pest detail text">Lá · ngô Xuân Hè · lá xoăn, vàng</div></div>
+<span class="chip done" data-kid="1-2-3-1-2-4-3" data-name="severity chip (low)">Mức thấp</span>
+</div>
+<div class="p-row" data-kid="1-2-3-1-2-5" data-name="pest row">
+<span class="ico" data-kid="1-2-3-1-2-5-1" data-name="pest icon tile"><i class="ti ti-bug" data-kid="1-2-3-1-2-5-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-1-2-5-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-1-2-5-2-1" data-name="pest name">Rầy nâu</div><div class="t2" data-kid="1-2-3-1-2-5-2-2" data-name="pest detail text">Thân, bẹ · lúa Đông Xuân · rầy tập trung gốc</div></div>
+<span class="chip due" data-kid="1-2-3-1-2-5-3" data-name="severity chip (medium)">Mức trung bình</span>
+</div>
+</section>
+</div>
+<section class="panel detail" data-kid="1-2-3-2" data-name="crop detail panel">
+<div class="d-head" data-kid="1-2-3-2-1" data-name="detail panel header">
+<span class="cr-icon" data-kid="1-2-3-2-1-1" data-name="crop icon tile"><img alt="Lúa" data-kid="1-2-3-2-1-1-1" data-name="crop icon image" src="assets/crop-lua.svg"/></span>
+<div data-kid="1-2-3-2-1-2" data-name="detail name block" style="flex:1;min-width:0">
+<div class="d-name" data-kid="1-2-3-2-1-2-1" data-name="crop common name">Lúa</div>
+<div class="d-latin" data-kid="1-2-3-2-1-2-2" data-name="crop scientific name">Oryza sativa</div>
+<div data-kid="1-2-3-2-1-2-3" data-name="detail season tags" style="display:flex;gap:6px;margin-top:8px">
+<span class="chip on" data-kid="1-2-3-2-1-2-3-1" data-name="current season tag">Đông Xuân</span>
+<span class="chip done" data-kid="1-2-3-2-1-2-3-2" data-name="season tag">Mùa</span>
+</div>
+</div>
+</div>
+<div class="d-body" data-kid="1-2-3-2-2" data-name="detail body">
+<div class="kv" data-kid="1-2-3-2-2-1" data-name="key-value row"><span data-kid="1-2-3-2-2-1-1" data-name="key-value label">Giống dùng trong học phần</span><b data-kid="1-2-3-2-2-1-2" data-name="key-value value">TBR225</b></div>
+<div class="kv" data-kid="1-2-3-2-2-2" data-name="key-value row"><span data-kid="1-2-3-2-2-2-1" data-name="key-value label">Vùng</span><b data-kid="1-2-3-2-2-2-2" data-name="key-value value">Đồng bằng sông Hồng</b></div>
+<div class="kv" data-kid="1-2-3-2-2-3" data-name="key-value row"><span data-kid="1-2-3-2-2-3-1" data-name="key-value label">Gieo mạ — thu hoạch</span><b class="num" data-dynamic="true" data-kid="1-2-3-2-2-3-2" data-name="key-value date range" data-reason="rewritten based on selected crop">20/01 – 25/05</b></div>
+<div class="kv" data-kid="1-2-3-2-2-4" data-name="key-value row"><span data-kid="1-2-3-2-2-4-1" data-name="key-value label">Thời gian sinh trưởng</span><b class="num" data-dynamic="true" data-kid="1-2-3-2-2-4-2" data-name="key-value duration" data-reason="computed from date difference">125 ngày</b></div>
+<div class="sec-t" data-kid="1-2-3-2-2-5" data-name="section title (seasonal calendar)">Lịch mùa vụ</div>
+<div class="mini-cal" data-kid="1-2-3-2-2-6" data-name="mini calendar">
+<div class="mc-head" data-kid="1-2-3-2-2-6-1" data-name="calendar header row">
+<div data-kid="1-2-3-2-2-6-1-1" data-name="calendar column header">T1</div><div data-kid="1-2-3-2-2-6-1-2" data-name="calendar column header">T2</div><div data-kid="1-2-3-2-2-6-1-3" data-name="calendar column header">T3</div><div data-kid="1-2-3-2-2-6-1-4" data-name="calendar column header">T4</div><div data-kid="1-2-3-2-2-6-1-5" data-name="calendar column header">T5</div><div data-kid="1-2-3-2-2-6-1-6" data-name="calendar column header">T6</div>
+</div>
+<div class="mc-lane" data-kid="1-2-3-2-2-6-2" data-name="calendar timeline lane">
+<div class="mc-bar" data-dynamic="true" data-kid="1-2-3-2-2-6-2-1" data-name="phase bar (sowing)" data-reason="width/left positioned by JS from date data" style="left:10.4%;width:12.7%;background:#d5ecbe;color:#3d6a22">Gieo mạ</div>
+<div class="mc-bar" data-dynamic="true" data-kid="1-2-3-2-2-6-2-2" data-name="phase bar (growth)" data-reason="width/left positioned by JS from date data" style="left:23.7%;width:28.8%;background:#c3e8d3;color:#1b5c3e">Chăm sóc</div>
+<div class="mc-bar" data-dynamic="true" data-kid="1-2-3-2-2-6-2-3" data-name="phase bar (harvest)" data-reason="width/left positioned by JS from date data" style="left:53%;width:27.1%;background:#f4c6a6;color:#8a4517">Thu hoạch</div>
+</div>
+<div class="mc-foot" data-kid="1-2-3-2-2-6-3" data-name="calendar footer dates"><span data-kid="1-2-3-2-2-6-3-1" data-name="calendar start date">20/01</span><span data-kid="1-2-3-2-2-6-3-2" data-name="calendar mid date">12/02</span><span data-kid="1-2-3-2-2-6-3-3" data-name="calendar end date">25/05</span></div>
+</div>
+<div class="sec-t" data-kid="1-2-3-2-2-7" data-name="section title (pests)">Sâu bệnh thường gặp · 4 / 12</div>
+<div class="pest-list" data-kid="1-2-3-2-2-8" data-name="detail pests list">
+<div class="pl" data-kid="1-2-3-2-2-8-1" data-name="pest entry row">
+<img alt="Ảnh sâu cuốn lá nhỏ" data-kid="1-2-3-2-2-8-1-1" data-name="pest image" decoding="async" loading="lazy" src="assets/img/photo-3.jpg"/>
+<div class="tx" data-kid="1-2-3-2-2-8-1-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-2-2-8-1-2-1" data-name="pest name">Sâu cuốn lá nhỏ</div><div class="t2" data-kid="1-2-3-2-2-8-1-2-2" data-name="pest detail text">Lá · đẻ nhánh – làm đòng</div></div>
+<span class="chip due" data-kid="1-2-3-2-2-8-1-3" data-name="severity chip">Cao</span>
+</div>
+<div class="pl" data-kid="1-2-3-2-2-8-2" data-name="pest entry row">
+<img alt="Ảnh bệnh đạo ôn" data-kid="1-2-3-2-2-8-2-1" data-name="pest image" decoding="async" loading="lazy" src="assets/img/photo-4.jpg"/>
+<div class="tx" data-kid="1-2-3-2-2-8-2-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-2-2-8-2-2-1" data-name="pest name">Bệnh đạo ôn</div><div class="t2" data-kid="1-2-3-2-2-8-2-2-2" data-name="pest detail text">Lá, bông · làm đòng – trổ</div></div>
+<span class="chip over" data-kid="1-2-3-2-2-8-2-3" data-name="severity chip">Cao</span>
+</div>
+<div class="pl" data-kid="1-2-3-2-2-8-3" data-name="pest entry row">
+<span data-kid="1-2-3-2-2-8-3-1" data-name="pest icon placeholder" style="width:30px;height:30px;border-radius:7px;background:#f3f6ee;display:grid;place-items:center;color:#7a8b7f;font-size:14px"><i class="ti ti-bug" data-kid="1-2-3-2-2-8-3-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-2-2-8-3-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-2-2-8-3-2-1" data-name="pest name">Bọ trĩ</div><div class="t2" data-kid="1-2-3-2-2-8-3-2-2" data-name="pest detail text">Lá · mạ – đẻ nhánh</div></div>
+<span class="chip done" data-kid="1-2-3-2-2-8-3-3" data-name="severity chip">Thấp</span>
+</div>
+<div class="pl" data-kid="1-2-3-2-2-8-4" data-name="pest entry row">
+<span data-kid="1-2-3-2-2-8-4-1" data-name="pest icon placeholder" style="width:30px;height:30px;border-radius:7px;background:#f3f6ee;display:grid;place-items:center;color:#7a8b7f;font-size:14px"><i class="ti ti-bug" data-kid="1-2-3-2-2-8-4-1-1" data-name="bug icon"></i></span>
+<div class="tx" data-kid="1-2-3-2-2-8-4-2" data-name="pest text block"><div class="t1" data-kid="1-2-3-2-2-8-4-2-1" data-name="pest name">Rầy nâu</div><div class="t2" data-kid="1-2-3-2-2-8-4-2-2" data-name="pest detail text">Thân, bẹ · đẻ nhánh – chín</div></div>
+<span class="chip due" data-kid="1-2-3-2-2-8-4-3" data-name="severity chip">Trung bình</span>
+</div>
+</div>
+</div>
+<div class="lock" data-kid="1-2-3-2-3" data-name="locked content callout">
+<b data-dynamic="true" data-kid="1-2-3-2-3-1" data-name="locked content title" data-reason="count recomputed by script from crop data">Còn 8 sâu bệnh và 5 giai đoạn kỹ thuật</b>
+<span data-kid="1-2-3-2-3-2" data-name="locked content description">Đăng nhập để xem ngưỡng xử lý, ảnh tham chiếu và biện pháp phòng trị đầy đủ.</span>
+<button class="btn pri block" data-kid="1-2-3-2-3-3" data-name="login button">Đăng nhập</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

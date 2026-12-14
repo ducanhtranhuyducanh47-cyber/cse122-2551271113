@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch mùa vụ — Mobile</title>
+  <link rel="stylesheet" href="../screen.css" />
+  <style>
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    .m-cal .mc { min-height: 40px; }
+  </style>
+</head>
+<body data-layout="bare">
+  <div id="screen-content">
+    <div class="mobile">
+      <div class="m-status">
+        <span>9:41</span>
+        <div class="right"><i data-lucide="signal" class="i" style="width:12px;height:12px"></i><i data-lucide="wifi" class="i" style="width:12px;height:12px"></i><i data-lucide="battery-full" class="i" style="width:14px;height:14px"></i></div>
+      </div>
+
+      <div class="m-head">
+        <button class="m-icon"><i data-lucide="chevron-left" class="i"></i></button>
+        <div class="grow"><h1>Lịch mùa vụ</h1><div class="sub">Lúa · Đông Xuân 2026</div></div>
+        <button class="m-icon"><i data-lucide="plus" class="i"></i></button>
+      </div>
+
+      <div class="m-content">
+        <div class="m-tabs">
+          <span class="on">Lúa</span><span>Cà chua</span><span>Ngô</span><span>Cải bắp</span><span>+</span>
+        </div>
+
+        <div class="m-card" style="padding:10px 12px;margin-bottom:10px">
+          <div class="between">
+            <div><div class="tiny muted">Vụ hiện tại</div><div style="font-size:13px;font-weight:800;margin-top:1px">Đông Xuân 2026</div></div>
+            <span class="pill">64%</span>
+          </div>
+          <div class="progress" style="margin-top:7px"><span style="width:64%"></span></div>
+          <div class="between tiny muted" style="margin-top:5px"><span>Gieo 10/02</span><span>Thu hoạch 25/05</span></div>
+        </div>
+
+        <div class="m-month"><b>Tháng 12 · 2026</b><span>Hôm nay 14/12</span></div>
+        <div class="m-cal" style="margin-bottom:10px">
+          <div class="mn">T1</div><div class="mc"><i class="germ" style="width:46%"></i></div>
+          <div class="mn">T2</div><div class="mc"><i class="germ" style="width:70%"></i><i class="care" style="width:38%"></i></div>
+          <div class="mn">T3</div><div class="mc"><i class="care" style="width:92%"></i></div>
+          <div class="mn">T4</div><div class="mc"><i class="care" style="width:86%"></i></div>
+          <div class="mn">T5</div><div class="mc"><i class="fert" style="width:52%"></i></div>
+          <div class="mn">T6</div><div class="mc"><i class="harv" style="width:64%"></i></div>
+          <div class="mn">T12</div><div class="mc" style="background:#fdf6e8"><i class="care" style="width:24%"></i></div>
+        </div>
+
+        <div class="between" style="margin-bottom:6px"><b style="font-size:11px">Giai đoạn sắp tới</b><span class="tiny" style="color:var(--green-700);font-weight:700">Xem tất cả</span></div>
+        <div class="m-card" style="padding:11px 12px;margin-bottom:8px">
+          <div class="row"><div style="width:30px;height:30px;border-radius:9px;background:var(--amber-100);display:grid;place-items:center;font-size:14px">🧪</div><div class="grow"><div style="font-size:10.5px;font-weight:700">Bón phân đợt 2</div><div class="tiny muted">18/12 · Còn 4 ngày</div></div><span class="pill amber">Sắp tới</span></div>
+        </div>
+        <div class="m-card" style="padding:11px 12px;margin-bottom:8px">
+          <div class="row"><div style="width:30px;height:30px;border-radius:9px;background:var(--green-100);display:grid;place-items:center;font-size:14px">💧</div><div class="grow"><div style="font-size:10.5px;font-weight:700">Tưới nước ruộng</div><div class="tiny muted">Hôm nay · 07:30</div></div><span class="pill">Đã xong</span></div>
+        </div>
+
+        <div class="quote" style="margin-top:9px"><b>Mẹo:</b> Chạm vào một giai đoạn để xem hướng dẫn kỹ thuật và kéo dời lịch nếu cần.</div>
+      </div>
+
+      <nav class="m-nav">
+        <a class="mi"><i data-lucide="layout-dashboard" class="i"></i><span>Tổng quan</span></a>
+        <a class="mi on"><i data-lucide="calendar-days" class="i"></i><span>Lịch vụ</span></a>
+        <a class="fab"><i data-lucide="plus" class="i" style="width:19px;height:19px"></i></a>
+        <a class="mi"><i data-lucide="notebook-pen" class="i"></i><span>Nhật ký</span></a>
+        <a class="mi"><i data-lucide="user" class="i"></i><span>Tài khoản</span></a>
+      </nav>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

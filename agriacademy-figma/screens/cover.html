@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriAcademy — Cover</title>
+  <link rel="stylesheet" href="../screen.css" />
+  <style>
+    body { background: #f4f7f1; }
+    .cover { width: 1440px; height: 900px; display: grid; grid-template-columns: 500px 1fr; overflow: hidden; background: #f4f7f1; }
+    .cover-left { background: radial-gradient(120% 100% at 0% 0%, #1d6b47 0%, #103a29 55%, #0a2a1b 100%); color: #eaf7ef; padding: 54px 48px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .cover-left::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: rgba(95,196,141,.12); left: -160px; bottom: -140px; }
+    .cover-left::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); right: -100px; top: 100px; }
+    .cover-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+    .cover-brand .mark { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(140deg,#8be0ae,#47b77c 55%,#f3c35d); color: #0a2c1d; }
+    .cover-brand .mark svg { width: 26px; height: 26px; }
+    .cover-brand .name { font-size: 20px; font-weight: 800; letter-spacing: -.04em; }
+    .cover-brand .sub { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #9fc7b3; margin-top: 3px; }
+    .cover-kicker { margin-top: 92px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #91d4ae; font-weight: 700; position: relative; z-index: 1; }
+    .cover-title { font-size: 58px; line-height: 1.02; letter-spacing: -.06em; font-weight: 800; margin: 12px 0 14px; position: relative; z-index: 1; }
+    .cover-title em { font-style: normal; color: #f3c35d; }
+    .cover-desc { font-size: 12.5px; line-height: 1.7; color: #b9d7c5; max-width: 340px; position: relative; z-index: 1; }
+    .cover-meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
+    .cover-meta div { border-top: 1px solid rgba(255,255,255,.14); padding-top: 9px; }
+    .cover-meta span { display: block; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: #7fae96; }
+    .cover-meta b { display: block; font-size: 11px; font-weight: 600; color: #eaf7ef; margin-top: 4px; }
+    .cover-right { padding: 46px 54px; display: flex; flex-direction: column; overflow: hidden; }
+    .cover-right .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .cover-right .top h2 { font-size: 24px; letter-spacing: -.035em; }
+    .cover-right .top p { font-size: 10.5px; color: var(--muted); margin: 5px 0 0; line-height: 1.55; max-width: 420px; }
+    .cover-right .top .tag { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 9px; color: var(--green-700); font-weight: 700; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .principle { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm); }
+    .principle .n { font-size: 9px; font-weight: 800; color: var(--green-600); letter-spacing: .08em; }
+    .principle h3 { font-size: 11.5px; margin-top: 6px; }
+    .principle p { font-size: 9px; color: var(--muted); line-height: 1.55; margin: 4px 0 0; }
+    .palette { margin-top: 26px; }
+    .palette-row { display: flex; gap: 8px; margin-top: 8px; }
+    .palette-row div { flex: 1; height: 54px; border-radius: 9px; position: relative; border: 1px solid rgba(0,0,0,.04); }
+    .palette-row div span { position: absolute; left: 7px; bottom: 5px; font-size: 7px; font-weight: 700; letter-spacing: .04em; }
+    .type-scale { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .type-scale .card { padding: 13px; }
+    .type-scale .row { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #eef2ea; padding: 5px 0; }
+    .type-scale .row:last-child { border-bottom: 0; }
+    .type-scale .row b { letter-spacing: -.03em; }
+    .type-scale .row span { font-size: 8px; color: var(--muted-2); }
+    .components { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .components .btn { pointer-events: none; }
+    .cover-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; font-size: 8.5px; color: var(--muted-2); }
+    .cover-foot b { color: var(--green-700); }
+  </style>
+</head>
+<body data-layout="bare">
+  <div id="screen-content">
+    <div class="cover">
+      <div class="cover-left">
+        <div class="cover-brand">
+          <div class="mark"><i data-lucide="sprout"></i></div>
+          <div><div class="name">AgriAcademy</div><div class="sub">Học nông nghiệp trực quan</div></div>
+        </div>
+        <div class="cover-kicker">CSE122 · Bài tập lớn · BTL-31</div>
+        <div class="cover-title">Thiết kế<br><em>trải nghiệm</em><br>học nông nghiệp</div>
+        <div class="cover-desc">Bộ mockup UI/UX cho hệ thống hỗ trợ giảng dạy và học tập môn Nông nghiệp — đủ 4 vai trò, 16 màn hình nền tảng và bản responsive.</div>
+        <div class="cover-meta">
+          <div><span>Nhóm</span><b>AgriAcademy · 3 thành viên</b></div>
+          <div><span>Phiên bản</span><b>Mockup 01 · 14/12/2026</b></div>
+          <div><span>Phạm vi</span><b>Visitor · Student · Teacher · Admin</b></div>
+          <div><span>Công cụ</span><b>Figma-style design board</b></div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="top">
+          <div>
+            <div class="eyebrow">Design system</div>
+            <h2>Một ngôn ngữ, bốn vai trò</h2>
+            <p>Nền tảng thiết kế dùng chung: màu nông nghiệp, typography rõ ràng, component tái sử dụng và trạng thái đầy đủ.</p>
+          </div>
+          <span class="tag">v1.0 · Draft</span>
+        </div>
+
+        <div class="principles">
+          <div class="principle"><div class="n">01</div><h3>Trực quan trước</h3><p>Mùa vụ, cây trồng và sâu bệnh được thể hiện bằng màu, biểu tượng và lịch.</p></div>
+          <div class="principle"><div class="n">02</div><h3>Hành động rõ</h3><p>Mỗi màn hình có một việc chính, nút chính nổi bật và phản hồi ngay.</p></div>
+          <div class="principle"><div class="n">03</div><h3>Đủ trạng thái</h3><p>Tải, rỗng, lỗi, chờ duyệt, hoàn thành — không chỉ trạng thái đẹp.</p></div>
+        </div>
+
+        <div class="palette">
+          <div class="between"><h3 style="font-size:11px">Bảng màu</h3><span class="tiny muted">5 token chính</span></div>
+          <div class="palette-row">
+            <div style="background:#103a29"><span style="color:#cfe8d9">#103A29</span></div>
+            <div style="background:#1d6b47"><span style="color:#eaf7ef">#1D6B47</span></div>
+            <div style="background:#2fa36b"><span style="color:#fff">#2FA36B</span></div>
+            <div style="background:#dd9a32"><span style="color:#3b2a05">#DD9A32</span></div>
+            <div style="background:#f4f7f1"><span style="color:#617166">#F4F7F1</span></div>
+          </div>
+        </div>
+
+        <div class="type-scale">
+          <div class="card">
+            <div class="between" style="margin-bottom:5px"><h3 style="font-size:11px">Typography</h3><span class="tiny muted">Be Vietnam Pro</span></div>
+            <div class="row"><b style="font-size:22px">AgriAcademy</b><span>Display / 800</span></div>
+            <div class="row"><b style="font-size:14px">Lịch mùa vụ</b><span>Heading / 700</span></div>
+            <div class="row"><b style="font-size:10px">Ghi nhật ký canh tác</b><span>Body / 500</span></div>
+            <div class="row"><b style="font-size:8px">Cập nhật 14/12/2026</b><span>Caption / 600</span></div>
+          </div>
+          <div class="card">
+            <div class="between" style="margin-bottom:7px"><h3 style="font-size:11px">Components</h3><span class="tiny muted">Tái sử dụng</span></div>
+            <div class="components">
+              <button class="btn primary sm">Nút chính</button>
+              <button class="btn sm">Nút phụ</button>
+              <span class="pill">Đã duyệt</span>
+              <span class="pill amber">Chờ duyệt</span>
+              <span class="pill red">Quá hạn</span>
+            </div>
+            <div class="field" style="margin-top:8px;margin-bottom:0"><label>Ô nhập liệu</label><input class="input" value="Đồng bằng sông Hồng" /></div>
+          </div>
+        </div>
+
+        <div class="cover-foot"><span>© 2026 AgriAcademy · Đồ án CSE122 — Nhóm BTL-31</span><span>Mockup thử nghiệm · <b>không nộp LMS</b></span></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons(); });</script>
+</body>
+</html>

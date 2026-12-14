@@ -1,0 +1,52 @@
+/* Board v2 — Kombai redesign frames */
+
+.v2-tag {
+  font-size: 8px; font-weight: 700; color: #8ff0b5; background: #1c4a34;
+  border: 1px solid #2e6b4c; border-radius: 4px; padding: 2px 6px; letter-spacing: .04em;
+}
+
+.v1-link {
+  font-size: 9px; font-weight: 600; color: #cde7d8; background: #2f3a33;
+  border: 1px solid #46544b; border-radius: 6px; padding: 5px 9px;
+}
+.v1-link:hover { background: #3a473f; color: #fff; }
+
+.section-label .dot.amber { background: #d99a2b; }
+
+.frame-viewport.desktop-v2 iframe { width: 1440px; height: 1000px; }
+.frame-viewport.cover-v2 iframe { width: 1440px; height: 900px; }
+.frame-viewport.mobile-v2 { background: #e8ebe3; }
+.frame-viewport.mobile-v2 iframe { width: 390px; height: 844px; }
+
+/* the state collection is wide; keep it visually separate */
+.frame-viewport.desktop-v2.wide { box-shadow: 0 0 0 1px #4a4a4a, 0 12px 30px rgba(0,0,0,.28); }
+
+/* roomier canvas for the 1440 frames */
+#canvas .canvas-inner { padding: 30px 34px 90px; }
+#canvas .frames { gap: 30px 28px; }
+
+/* design rationale, board-level annotation */
+.notes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px; max-width: 1180px;
+}
+.note-card {
+  background: #262b27; border: 1px solid #3a4a3f; border-radius: 10px;
+  padding: 18px 20px 20px; position: relative;
+}
+.note-card::before {
+  content: ""; position: absolute; left: 20px; top: 0; width: 26px; height: 2px; background: #4fbb82;
+}
+.note-card h4 {
+  margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #cde7d8; letter-spacing: -.01em;
+}
+.note-card p { margin: 0; font-size: 10px; line-height: 1.75; color: #9aa79e; }
+
+@media (max-width: 1150px) {
+  .top-center { display: none; }
+  .file-meta .name { max-width: 210px; }
+}
+@media (max-width: 900px) {
+  .v2-tag { display: none; }
+  .file-meta .name { max-width: 150px; }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm bài — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="teacher" data-active="grading">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">CSE122-67ANM01 · Bài tập lớn</div>
+        <h1>Chấm bài & phản hồi</h1>
+        <p class="sub">Chấm theo rubric, nhận xét và trả điểm cho sinh viên. Điểm sẽ được tổng hợp vào sổ điểm.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="settings-2" class="i"></i> Rubric</button>
+        <button class="btn primary"><i data-lucide="send" class="i"></i> Trả điểm hàng loạt</button>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:.72fr 1.55fr;gap:14px">
+      <div class="card flush">
+        <div style="padding:13px 14px 8px">
+          <div class="between"><h2>Bài nộp</h2><span class="pill amber">24 chờ</span></div>
+          <div class="search" style="width:100%;margin-top:9px;background:#f7faf5"><i data-lucide="search" class="i"></i><span>Tìm sinh viên…</span></div>
+          <div class="chips" style="margin-top:8px"><span class="chip on">Chờ chấm</span><span class="chip">Đã chấm</span><span class="chip">Quá hạn</span></div>
+        </div>
+        <div style="border-top:1px solid var(--line)">
+          <div class="list-row" style="padding:11px 14px;background:var(--green-50);border-left:3px solid var(--green-600)">
+            <div class="mini-avatar">LH</div><div class="tx grow"><b>Lưu Hồng Đức</b><span>2551271135 · Bài 21</span></div><span class="pill amber">Chờ</span>
+          </div>
+          <div class="list-row" style="padding:11px 14px">
+            <div class="mini-avatar" style="background:var(--amber-100);color:#9a6210">NS</div><div class="tx grow"><b>Nguyễn Đình Sang</b><span>2551271210 · Bài 21</span></div><span class="pill red">Quá hạn</span>
+          </div>
+          <div class="list-row" style="padding:11px 14px">
+            <div class="mini-avatar" style="background:var(--blue-100);color:#35648f">ĐA</div><div class="tx grow"><b>Trần Huy Đức An</b><span>2551271113 · Bài 20</span></div><span class="pill">Đã chấm</span>
+          </div>
+          <div class="list-row" style="padding:11px 14px">
+            <div class="mini-avatar" style="background:var(--violet-100);color:#62519c">TH</div><div class="tx grow"><b>Trần Thị Hoa</b><span>2551271142 · Bài 21</span></div><span class="pill amber">Chờ</span>
+          </div>
+          <div class="list-row" style="padding:11px 14px">
+            <div class="mini-avatar" style="background:var(--amber-100);color:#9a6210">PV</div><div class="tx grow"><b>Phạm Văn Vũ</b><span>2551271168 · Bài 21</span></div><span class="pill amber">Chờ</span>
+          </div>
+        </div>
+        <div style="padding:10px 14px;border-top:1px solid var(--line)"><button class="btn sm block">Xem tất cả 24 bài <i data-lucide="arrow-right" class="i"></i></button></div>
+      </div>
+
+      <div class="grid" style="gap:14px">
+        <div class="card">
+          <div class="between" style="margin-bottom:10px">
+            <div class="row">
+              <div class="avatar" style="width:38px;height:38px;font-size:11px">LH</div>
+              <div><h2 style="font-size:14px">Lưu Hồng Đức</h2><div class="tiny muted">2551271135 · Nhóm trưởng · Nộp 12/12/2026 20:45</div></div>
+            </div>
+            <div class="row"><span class="pill">Bài 21 · Grid Areas</span><button class="btn sm">Xem repo <i data-lucide="github" class="i"></i></button></div>
+          </div>
+          <div class="grid g2" style="gap:10px;margin-bottom:10px">
+            <div style="border:1px solid var(--line);border-radius:10px;background:#f8faf6;height:112px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+              <div style="position:absolute;inset:8px;border-radius:7px;background:#fff;border:1px solid #e5ece1;padding:6px">
+                <div style="display:grid;grid-template-columns:1fr 2fr;grid-template-rows:22px 1fr 18px;gap:3px;height:100%">
+                  <div style="background:#dcefe2;border-radius:3px;grid-row:1 / span 3"></div><div style="background:#e9f4ec;border-radius:3px"></div><div style="background:#f7e9cc;border-radius:3px"></div><div style="background:#e6edf6;border-radius:3px"></div>
+                </div>
+              </div>
+              <span class="tiny muted" style="position:absolute;bottom:3px;right:6px">preview.png</span>
+            </div>
+            <div>
+              <div class="tiny muted" style="margin-bottom:3px">Mô tả của sinh viên</div>
+              <p class="small" style="line-height:1.55;margin:0 0 6px">Dựng layout 4 vùng bằng CSS Grid Areas, có responsive 2 breakpoint. Đã kiểm tra trên Chrome và Firefox.</p>
+              <div class="row wrap" style="gap:4px"><span class="tag">HTML semantic</span><span class="tag">Grid</span><span class="tag">Responsive</span></div>
+            </div>
+          </div>
+          <div class="grid g2" style="gap:8px">
+            <div class="field" style="margin-bottom:0"><label>Bố cục & semantic (30%)</label><div class="row"><input class="input" value="8.5" style="width:64px" /><span class="tiny muted">/ 10</span></div></div>
+            <div class="field" style="margin-bottom:0"><label>Responsive (25%)</label><div class="row"><input class="input" value="8.0" style="width:64px" /><span class="tiny muted">/ 10</span></div></div>
+            <div class="field" style="margin-bottom:0"><label>JavaScript & tương tác (25%)</label><div class="row"><input class="input" value="7.5" style="width:64px" /><span class="tiny muted">/ 10</span></div></div>
+            <div class="field" style="margin-bottom:0"><label>Trình bày & giải thích (20%)</label><div class="row"><input class="input" value="8.0" style="width:64px" /><span class="tiny muted">/ 10</span></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:7px"><h2>Nhận xét & phản hồi</h2><span class="pill">Điểm tạm tính: <b>8,0</b></span></div>
+          <textarea class="textarea" style="min-height:54px">Bố cục rõ ràng, sử dụng đúng grid-template-areas. Phần responsive tốt ở mobile, nhưng tablet bị tràn nhẹ ở vùng sidebar. JS xử lý toggle ổn; nên tách hàm render để dễ bảo trì. Video OBS cần giải thích thêm bước chọn breakpoint.</textarea>
+          <div class="between" style="margin-top:9px">
+            <span class="tiny muted">Phản hồi sẽ hiển thị cho sinh viên sau khi trả điểm.</span>
+            <div class="row"><button class="btn sm">Lưu nháp</button><button class="btn primary sm"><i data-lucide="check" class="i"></i> Trả điểm</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

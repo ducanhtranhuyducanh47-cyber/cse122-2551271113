@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 - Tráº¡ng thÃ¡i thÃ nh pháº§n | AgriAcademy</title>
+</head>
+<body>
+<style>
+@import url('assets/tabler/tabler-icons.min.css');
+@import url('assets/fonts/be-vietnam-pro.css');
+:root{
+  --bg:#f2f5ee; --surface:#fff; --surface-2:#f8faf5;
+  --ink:#12261b; --ink-2:#3a4e42; --muted:#6b7d71; --muted-2:#8c9d92;
+  --line:#e4ead9; --line-2:#eef2e7; --line-strong:#d5dfc8;
+  --g700:#1a6642; --g600:#22885a; --g500:#33a86f; --g100:#dff2e6; --g50:#f0f9f3;
+  --amber:#d99a2b; --amber-700:#8a5a0c; --amber-100:#fbeed3;
+  --red:#b7472f; --red-100:#fbe7e2; --blue:#37618f; --blue-100:#e6eff7;
+  --shadow-sm:0 1px 2px rgba(13,38,26,.05), 0 10px 26px rgba(13,38,26,.045);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.page{height:1000px;padding:26px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.035em;font-weight:800}
+.meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.micro{font-size:11.5px;color:var(--muted-2)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line-strong);background:#fff;font-size:12.5px;font-weight:600;color:#2d4136;white-space:nowrap}
+.btn .ti{font-size:14px}
+.btn.pri{background:var(--g700);border-color:var(--g700);color:#fff}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px}
+.btn.dis{background:var(--surface-2);border-color:var(--line);color:#9aa89e;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.cell{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line-2)}
+.c-head b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.c-head .scope{font-size:10.5px;color:var(--muted-2);font-weight:600}
+.c-body{padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip.done{background:#eef1ea;color:#5b6e62}
+.chip.due{background:var(--amber-100);color:var(--amber-700)}
+.chip.over{background:var(--red-100);color:var(--red)}
+.chip.pend{background:#fff;color:#4b5f52;border:1px dashed #bcc9bd}
+.chip.on{background:var(--g100);color:var(--g800)}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+/* skeleton */
+.sk{border-radius:7px;background:linear-gradient(90deg,#eef2e8 0%,#f6f8f1 45%,#eef2e8 100%);background-size:200% 100%;animation:sh 1.5s linear infinite}
+@keyframes sh{from{background-position:180% 0}to{background-position:-60% 0}}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #dfe7d8;border-top-color:var(--g600);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loadbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+/* empty */
+.empty{border:1px dashed var(--line-strong);border-radius:12px;background:#fbfcf8;padding:20px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.empty img{width:46px;height:46px;opacity:.92}
+.empty b{font-size:13px;font-weight:700}
+.empty span{font-size:11.5px;color:var(--muted)}
+/* error */
+.thumb-bad{width:74px;height:56px;border-radius:8px;border:1px solid #f0cfc7;background:var(--red-100);display:grid;place-items:center;color:var(--red);font-size:19px}
+.err-line{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--red);font-weight:600}
+/* entry rows */
+.row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .tx{min-width:0;flex:1}
+.row .t1{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row .t2{font-size:11px;color:var(--muted);margin-top:3px}
+.avmini{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;background:linear-gradient(140deg,#8a5a36,#c08a5a)}
+/* offline */
+.offline{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;background:var(--amber-100);border:1px solid #f0dcb0}
+.offline .ti{font-size:17px;color:var(--amber-700)}
+.offline b{font-size:12px;color:#6f4708;display:block}
+.offline span{font-size:11px;color:#8a5a0c;display:block;margin-top:2px}
+.sync{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+.progress{height:6px;border-radius:99px;background:#e6ece0;overflow:hidden}
+.progress i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--g600),var(--g500))}
+</style>
+<div class="page" data-kid="1" data-name="page layout container">
+<div class="page-head" data-kid="1-1" data-name="page header row">
+<div data-kid="1-1-1" data-name="page title block">
+<h1 data-kid="1-1-1-1" data-name="page title heading">Trạng thái thành phần</h1>
+<div class="meta" data-kid="1-1-1-2" data-name="page metadata subtitle text">Bộ trạng thái dùng chung cho vụ mùa · 17/03/2026 · Lúa — Đông Xuân 2026</div>
+</div>
+<div data-kid="1-1-2" data-name="header actions group" style="display:flex;gap:8px">
+<span class="chip on" data-kid="1-1-2-1" data-name="status count chip">6 trạng thái</span>
+<button class="btn pri" data-kid="1-1-2-2" data-name="export icon set call-to-action button"><i class="ti ti-download" data-kid="1-1-2-2-1" data-name="download icon"></i>Xuất bộ icon</button>
+</div>
+</div>
+<div class="grid" data-kid="1-2" data-name="status cards grid">
+<div class="cell" data-kid="1-2-1" data-name="loading schedule status card">
+<div class="c-head" data-kid="1-2-1-1" data-name="loading card header"><b data-kid="1-2-1-1-1" data-name="loading card title">Đang tải lịch vụ</b><span class="scope" data-kid="1-2-1-1-2" data-name="loading card scope label">Lịch mùa vụ</span></div>
+<div class="c-body" data-kid="1-2-1-2" data-name="loading card body">
+<div class="loadbar" data-kid="1-2-1-2-1" data-name="loading status line"><span class="spin" data-kid="1-2-1-2-1-1" data-name="loading spinner icon"></span>Đang tải lịch vụ · 2 vụ</div>
+<div data-kid="1-2-1-2-2" data-name="loading placeholder avatar and text row" style="display:flex;gap:8px">
+<div class="sk" data-kid="1-2-1-2-2-1" data-name="loading placeholder avatar skeleton" style="width:44px;height:44px;border-radius:12px"></div>
+<div data-kid="1-2-1-2-2-2" data-name="loading placeholder text block" style="flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center">
+<div class="sk" data-kid="1-2-1-2-2-2-1" data-name="loading placeholder title skeleton line" style="height:12px;width:62%"></div>
+<div class="sk" data-kid="1-2-1-2-2-2-2" data-name="loading placeholder subtitle skeleton line" style="height:9px;width:84%"></div>
+</div>
+</div>
+<div class="sk" data-kid="1-2-1-2-3" data-name="loading placeholder full-width bar" style="height:7px;width:100%"></div>
+<div data-kid="1-2-1-2-4" data-name="loading placeholder segmented row" style="display:flex;gap:5px">
+<div class="sk" data-kid="1-2-1-2-4-1" data-name="loading placeholder segment small" style="height:22px;flex:2"></div>
+<div class="sk" data-kid="1-2-1-2-4-2" data-name="loading placeholder segment large" style="height:22px;flex:4"></div>
+<div class="sk" data-kid="1-2-1-2-4-3" data-name="loading placeholder segment small" style="height:22px;flex:2"></div>
+</div>
+<div class="sk" data-kid="1-2-1-2-5" data-name="loading placeholder block row one" style="height:26px;width:100%"></div>
+<div class="sk" data-kid="1-2-1-2-6" data-name="loading placeholder block row two" style="height:26px;width:100%"></div>
+</div>
+</div>
+<div class="cell" data-kid="1-2-2" data-name="empty diary status card">
+<div class="c-head" data-kid="1-2-2-1" data-name="empty diary card header"><b data-kid="1-2-2-1-1" data-name="empty diary card title">Chưa có nhật ký</b><span class="scope" data-kid="1-2-2-1-2" data-name="empty diary card scope label">Nhật ký canh tác</span></div>
+<div class="c-body" data-kid="1-2-2-2" data-name="empty diary card body">
+<div class="empty" data-kid="1-2-2-2-1" data-name="empty diary state panel">
+<img alt="Lúa" data-kid="1-2-2-2-1-1" data-name="rice crop illustration" decoding="async" loading="lazy" src="assets/crop-lua.svg"/>
+<b data-kid="1-2-2-2-1-2" data-name="empty diary heading">Vụ này chưa có nhật ký</b>
+<span data-kid="1-2-2-2-1-3" data-name="empty diary hint text">Ghi hoạt động đầu tiên của giai đoạn đẻ nhánh</span>
+<button class="btn pri sm" data-kid="1-2-2-2-1-4" data-name="add diary entry button"><i class="ti ti-plus" data-kid="1-2-2-2-1-4-1" data-name="plus icon"></i>Thêm nhật ký</button>
+</div>
+<div data-kid="1-2-2-2-2" data-name="diary activity counter row" style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)">
+<span data-kid="1-2-2-2-2-1" data-name="diary activity and photo count text">0 hoạt động · 0 ảnh</span>
+<button class="btn sm" data-kid="1-2-2-2-2-2" data-name="diary sample link button" style="border:0">Xem mẫu ghi <i class="ti ti-arrow-right" data-kid="1-2-2-2-2-2-1" data-name="arrow right icon"></i></button>
+</div>
+</div>
+</div>
+<div class="cell" data-kid="1-2-3" data-name="failed image upload status card">
+<div class="c-head" data-kid="1-2-3-1" data-name="failed upload card header"><b data-kid="1-2-3-1-1" data-name="failed upload card title">Tải ảnh lỗi</b><span class="scope" data-kid="1-2-3-1-2" data-name="failed upload card scope label">Thêm nhật ký</span></div>
+<div class="c-body" data-kid="1-2-3-2" data-name="failed upload card body">
+<div data-kid="1-2-3-2-1" data-name="failed upload file row" style="display:flex;gap:9px;align-items:center">
+<span class="thumb-bad" data-kid="1-2-3-2-1-1" data-name="failed image thumbnail placeholder"><i class="ti ti-alert-triangle" data-kid="1-2-3-2-1-1-1" data-name="warning triangle icon"></i></span>
+<div data-kid="1-2-3-2-1-2" data-name="failed upload file details" style="min-width:0">
+<div data-kid="1-2-3-2-1-2-1" data-name="failed upload file name" style="font-size:12.5px;font-weight:600">ruong_lua_17-03.jpg</div>
+<div class="err-line" data-kid="1-2-3-2-1-2-2" data-name="failed upload size error line" style="margin-top:4px"><i class="ti ti-alert-triangle" data-kid="1-2-3-2-1-2-2-1" data-name="error warning icon" style="font-size:13px"></i>Ảnh vượt quá 5 MB</div>
+</div>
+</div>
+<div class="micro num" data-kid="1-2-3-2-2" data-name="draft preserved note" style="padding:8px 10px;background:var(--surface-2);border-radius:8px;border:1px solid var(--line-2)">Bản nháp đã giữ · vật tư, liều lượng, ghi chú</div>
+<div data-kid="1-2-3-2-3" data-name="failed upload action row" style="display:flex;gap:7px">
+<button class="btn sm" data-kid="1-2-3-2-3-1" data-name="choose another image button" style="flex:1"><i class="ti ti-refresh" data-kid="1-2-3-2-3-1-1" data-name="retry refresh icon"></i>Chọn ảnh khác</button>
+<button class="btn pri sm" data-kid="1-2-3-2-3-2" data-name="save without image button" style="flex:1"><i class="ti ti-check" data-kid="1-2-3-2-3-2-1" data-name="check icon"></i>Lưu không ảnh</button>
+</div>
+</div>
+</div>
+<div class="cell" data-kid="1-2-4" data-name="pending approval status card">
+<div class="c-head" data-kid="1-2-4-1" data-name="pending approval card header"><b data-kid="1-2-4-1-1" data-name="pending approval card title">Chờ giảng viên duyệt</b><span class="scope" data-kid="1-2-4-1-2" data-name="pending approval card scope label">Nhật ký canh tác</span></div>
+<div class="c-body" data-kid="1-2-4-2" data-name="pending approval card body">
+<div class="row" data-kid="1-2-4-2-1" data-name="pending diary entry row">
+<span class="avmini" data-kid="1-2-4-2-1-1" data-name="teacher initials avatar">TM</span>
+<div class="tx" data-kid="1-2-4-2-1-2" data-name="pending diary entry text block">
+<div class="t1" data-kid="1-2-4-2-1-2-1" data-name="pending entry title with status">Bón phân đợt 1 <span class="chip pend" data-kid="1-2-4-2-1-2-1-1" data-name="pending review status chip"><span class="dot" data-kid="1-2-4-2-1-2-1-1-1" data-name="pending status dot"></span>Chờ duyệt</span></div>
+<div class="t2 num" data-kid="1-2-4-2-1-2-2" data-name="pending entry submission metadata">Gửi 13/03 · 16:42 · TS. Nguyễn Thị Mai</div>
+<div class="t2 num" data-kid="1-2-4-2-1-2-3" data-name="pending entry quantity detail">10 kg NPK 16-16-8 / 500 m²</div>
+</div>
+</div>
+<div data-kid="1-2-4-2-2" data-name="pending entry action row" style="display:flex;gap:7px;margin-top:4px">
+<button class="btn sm dis" data-kid="1-2-4-2-2-1" data-name="disabled edit button" disabled=""><i class="ti ti-pencil" data-kid="1-2-4-2-2-1-1" data-name="pencil icon"></i>Sửa</button>
+<button class="btn sm" data-kid="1-2-4-2-2-2" data-name="view submission button" style="flex:1"><i class="ti ti-eye" data-kid="1-2-4-2-2-2-1" data-name="eye icon"></i>Xem bản gửi</button>
+</div>
+<div class="micro" data-kid="1-2-4-2-3" data-name="review turnaround note">Duyệt thường trong 2 ngày làm việc</div>
+</div>
+</div>
+<div class="cell" data-kid="1-2-5" data-name="overdue submission status card">
+<div class="c-head" data-kid="1-2-5-1" data-name="overdue card header"><b data-kid="1-2-5-1-1" data-name="overdue card title">Quá hạn nộp bài</b><span class="scope" data-kid="1-2-5-1-2" data-name="overdue card scope label">Bài tập 21</span></div>
+<div class="c-body" data-kid="1-2-5-2" data-name="overdue card body">
+<div class="row" data-kid="1-2-5-2-1" data-name="overdue assignment row" style="border:0;padding:0">
+<div class="tx" data-kid="1-2-5-2-1-1" data-name="overdue assignment text block">
+<div class="t1" data-kid="1-2-5-2-1-1-1" data-name="overdue assignment title with status">Báo cáo thực địa tuần 6 <span class="chip over" data-kid="1-2-5-2-1-1-1-1" data-name="overdue days status chip">Quá hạn 3 ngày</span></div>
+<div class="t2 num" data-kid="1-2-5-2-1-1-2" data-name="overdue deadline and penalty text">Hạn 14/03 · 23:59 · nộp muộn trừ 10% mỗi ngày</div>
+<div class="t2 num" data-kid="1-2-5-2-1-1-3" data-name="linked diary progress text">Đã có 2/3 nhật ký liên kết</div>
+</div>
+</div>
+<div class="progress" data-kid="1-2-5-2-2" data-name="assignment progress bar"><i data-kid="1-2-5-2-2-1" data-name="assignment progress fill" style="width:66%"></i></div>
+<div data-kid="1-2-5-2-3" data-name="overdue action row" style="display:flex;gap:7px">
+<button class="btn sm" data-kid="1-2-5-2-3-1" data-name="view request button" style="flex:1">Xem yêu cầu</button>
+<button class="btn pri sm" data-kid="1-2-5-2-3-2" data-name="late submit button" style="flex:1"><i class="ti ti-send" data-kid="1-2-5-2-3-2-1" data-name="send icon"></i>Nộp muộn</button>
+</div>
+</div>
+</div>
+<div class="cell" data-kid="1-2-6" data-name="offline status card">
+<div class="c-head" data-kid="1-2-6-1" data-name="offline card header"><b data-kid="1-2-6-1-1" data-name="offline card title">Không có kết nối</b><span class="scope" data-kid="1-2-6-1-2" data-name="offline card scope label">Ghi nhật ký ngoài ruộng</span></div>
+<div class="c-body" data-kid="1-2-6-2" data-name="offline card body">
+<div class="offline" data-kid="1-2-6-2-1" data-name="offline warning banner">
+<i class="ti ti-wifi-off" data-kid="1-2-6-2-1-1" data-name="wifi off icon"></i>
+<div data-kid="1-2-6-2-1-2" data-name="offline banner text block">
+<b data-kid="1-2-6-2-1-2-1" data-name="offline banner title">Không có kết nối mạng</b>
+<span class="num" data-kid="1-2-6-2-1-2-2" data-name="offline draft count text">2 bản nháp lưu trên máy</span>
+</div>
+</div>
+<div class="sync num" data-kid="1-2-6-2-2" data-name="last sync status line"><i class="ti ti-check" data-kid="1-2-6-2-2-1" data-name="sync success check icon" style="font-size:13px;color:var(--g600)"></i>Đã gửi 3 bản ghi lúc 16/03 · 18:20</div>
+<div data-kid="1-2-6-2-3" data-name="offline action row" style="display:flex;gap:7px">
+<button class="btn sm" data-kid="1-2-6-2-3-1" data-name="retry sync button" style="flex:1"><i class="ti ti-refresh" data-kid="1-2-6-2-3-1-1" data-name="retry refresh icon"></i>Thử lại</button>
+<button class="btn pri sm" data-kid="1-2-6-2-3-2" data-name="save offline button" style="flex:1">Lưu trên máy</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

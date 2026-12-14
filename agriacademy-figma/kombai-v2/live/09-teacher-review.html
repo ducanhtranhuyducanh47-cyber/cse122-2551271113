@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09-teacher-review</title>
+</head>
+<body>
+<style>
+@import url('assets/tabler/tabler-icons.min.css');
+@import url('assets/fonts/be-vietnam-pro.css');
+:root{
+  --bg:#f2f5ee; --surface:#fff; --surface-2:#f8faf5;
+  --ink:#12261b; --ink-2:#3a4e42; --muted:#6b7d71; --muted-2:#8c9d92;
+  --line:#e4ead9; --line-2:#eef2e7; --line-strong:#d5dfc8;
+  --g900:#103a29; --g800:#154a33; --g700:#1a6642; --g600:#22885a; --g500:#33a86f; --g100:#dff2e6; --g50:#f0f9f3;
+  --amber:#d99a2b; --amber-700:#8a5a0c; --amber-100:#fbeed3;
+  --red:#b7472f; --red-100:#fbe7e2; --blue:#37618f; --blue-100:#e6eff7;
+  --shadow-sm:0 1px 2px rgba(13,38,26,.05), 0 10px 26px rgba(13,38,26,.045);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.app{display:flex;height:1000px;overflow:hidden}
+.side{width:244px;flex:0 0 244px;display:flex;flex-direction:column;padding:18px 14px 14px;color:#e9f5ee;
+  background:radial-gradient(130% 85% at 0% 0%,#18573b 0%,#103a29 46%,#092214 100%);position:relative;overflow:hidden}
+.side::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(127,207,163,.08);left:-140px;bottom:-60px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 0;position:relative;z-index:1}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#0a2417;font-size:19px;
+  background:linear-gradient(145deg,#9be7bb 0%,#4fbb82 58%,#f0c766 100%);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.bname{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.bsub{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#93bfa7;margin-top:3px;font-weight:600}
+.season-sw{display:block;width:100%;text-align:left;margin:18px 0 6px;padding:10px 11px 11px;border-radius:12px;
+  background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.11);position:relative;z-index:1}
+.ss-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8db9a1;font-weight:700}
+.ss-row{display:flex;align-items:center;gap:9px;margin-top:8px}
+.chip-crop{width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:#f2f8ee;display:grid;place-items:center}
+.chip-crop img{width:23px;height:23px}
+.ss-name{font-size:12.5px;font-weight:600;color:#f2fbf6;line-height:1.2}
+.ss-meta{font-size:10.5px;color:#9cc5ae;margin-top:3px}
+.ss-row .ti{margin-left:auto;font-size:14px;color:#9cc5ae}
+.nav-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#7fae96;font-weight:700;margin:16px 11px 6px;position:relative;z-index:1}
+.nav{display:flex;flex-direction:column;gap:1px;position:relative;z-index:1}
+.nav a{display:flex;align-items:center;gap:10px;height:34px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:500;color:#c6dfd2}
+.nav a .ti{font-size:16px;color:#9cc7b1}
+.nav a.on{background:#1d5b40;color:#fff;box-shadow:inset 0 0 0 1px rgba(140,220,176,.26)}
+.nav a.on .ti{color:#95e0b4}
+.nav .badge{margin-left:auto;font-size:9px;font-weight:800;border-radius:5px;padding:2px 5px;background:#efc463;color:#3b2a05}
+.side-foot{margin-top:auto;position:relative;z-index:1;padding-top:12px}
+.suser{display:flex;align-items:center;gap:9px;padding:9px 6px 2px;border-top:1px solid rgba(255,255,255,.1)}
+.av{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(140deg,#2f7a55,#79cea0)}
+.av.t{background:linear-gradient(140deg,#8a5a36,#c08a5a)}
+.su-name{font-size:12px;font-weight:600;color:#f0faf4}
+.su-role{font-size:10px;color:#9cc5ae;margin-top:2px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.top{height:64px;flex:0 0 64px;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:4}
+.search{display:flex;align-items:center;gap:9px;width:340px;height:38px;padding:0 12px;border-radius:10px;background:#f3f6ef;color:var(--muted);font-size:12.5px}
+.search .ti{font-size:16px;color:#7c8d81}
+.search kbd{margin-left:auto;font-family:inherit;font-size:10px;font-weight:600;color:#8b9a90;background:#fff;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:#54685b;font-size:17px;position:relative}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(140deg,#8a5a36,#c08a5a)}
+.content{flex:1;min-height:0;padding:22px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+h1{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.035em;font-weight:800}
+.h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0}
+.meta{font-size:12.5px;color:var(--muted)}
+.micro{font-size:11.5px;color:var(--muted-2)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 13px;border-radius:10px;
+  border:1px solid var(--line-strong);background:#fff;font-size:13px;font-weight:600;color:#2d4136;white-space:nowrap}
+.btn .ti{font-size:15px}
+.btn.pri{background:var(--g700);border-color:var(--g700);color:#fff;box-shadow:0 1px 2px rgba(13,38,26,.2),0 10px 22px rgba(26,102,66,.22)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--g700);font-weight:600;padding:0 8px}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px;gap:5px}
+.btn.sm .ti{font-size:13px}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.page-head .meta{margin-top:6px}
+.actions{display:flex;align-items:center;gap:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px 13px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip.done{background:#eef1ea;color:#5b6e62}
+.chip.due{background:var(--amber-100);color:var(--amber-700)}
+.chip.over{background:var(--red-100);color:var(--red)}
+.chip.pend{background:#fff;color:#4b5f52;border:1px dashed #bcc9bd}
+.chip.on{background:var(--g100);color:var(--g800)}
+.chip.info{background:var(--blue-100);color:var(--blue)}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.tabs{display:flex;gap:4px;padding:0 18px 12px}
+.tab{height:30px;padding:0 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+.tab.on{background:var(--g700);border-color:var(--g700);color:#fff}
+
+/* queue */
+.item{display:flex;align-items:flex-start;gap:11px;padding:13px 18px;border-top:1px solid var(--line-2);position:relative}
+.item:first-of-type{border-top:0}
+.item .av{width:30px;height:30px;flex:0 0 30px;font-size:10px;background:var(--g100);color:var(--g800)}
+.item .tx{flex:1;min-width:0}
+.item .t1{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item .t2{font-size:11px;color:var(--muted);margin-top:3px}
+.item .rt{font-size:11px;color:var(--muted-2);font-variant-numeric:tabular-nums;text-align:right}
+.item.sel{background:#f4faf2;box-shadow:inset 0 0 0 1.5px #b9dfc5;border-radius:0}
+.item.sel:first-of-type{border-radius:0}
+.q-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);margin-top:auto}
+
+/* record */
+.r-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line-2)}
+.r-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0}
+.r-head .sub{font-size:12px;color:var(--muted);margin-top:5px}
+.evi{display:flex;gap:8px;padding:14px 18px 0}
+.evi img{width:112px;height:84px;border-radius:10px;object-fit:cover;border:1px solid #e3e9dc}
+.evi .addph{width:112px;height:84px;border-radius:10px;border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--muted-2);font-size:20px;background:#fbfcf8}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin:14px 18px 0}
+.fgrid div{background:#fff;padding:9px 12px}
+.fgrid span{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.fgrid b{display:block;font-size:12.5px;margin-top:3px;font-weight:700}
+.note-m{padding:12px 18px 0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.sec{padding:13px 18px;border-top:1px solid var(--line-2);margin-top:14px}
+.sec-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.sec-t b{font-size:12.5px;font-weight:700}
+.sec-t span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rub{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #e8eee4}
+.rub:last-child{border-bottom:0}
+.rub .nm{flex:1;min-width:0;font-size:12.5px;color:var(--ink-2)}
+.rub .nm span{font-size:10.5px;color:var(--muted-2);display:block;margin-top:2px}
+.rub .max{font-size:11px;color:var(--muted-2);font-variant-numeric:tabular-nums;width:44px;text-align:right}
+.score{width:54px;height:32px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;display:grid;place-items:center;
+  font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.score.on{background:var(--g50);border-color:#bfe3cd;color:var(--g800)}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.tpl span{font-size:11.5px;font-weight:600;color:#4b5f52;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:5px 10px}
+.ta{width:100%;border:1px solid var(--line-strong);border-radius:9px;padding:9px 10px;font-family:inherit;font-size:12.5px;line-height:1.55;color:var(--ink);resize:none;outline:none;min-height:66px}
+.acts-row{display:flex;align-items:center;gap:8px;padding:14px 18px;border-top:1px solid var(--line-2);margin-top:auto}
+.acts-row .sum{font-size:11.5px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.acts-row .sum b{font-size:16px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+</style>
+<div class="app" data-kid="1" data-name="app layout container">
+<aside class="side" data-kid="1-1" data-name="sidbar navigation panel">
+<div class="brand" data-kid="1-1-1" data-name="brand logo lockup">
+<div class="mark" data-kid="1-1-1-1" data-name="brand app icon"><i class="ti ti-sprout" data-kid="1-1-1-1-1" data-name="sprout icon"></i></div>
+<div data-kid="1-1-1-2" data-name="brand name block"><div class="bname" data-kid="1-1-1-2-1" data-name="brand name text">AgriAcademy</div><div class="bsub" data-kid="1-1-1-2-2" data-name="brand course subtitle">Nông nghiệp · CSE122</div></div>
+</div>
+<button class="season-sw" data-kid="1-1-2" data-name="season switcher button">
+<div class="ss-label" data-kid="1-1-2-1" data-name="season switcher label">Vụ đang xem</div>
+<div class="ss-row" data-kid="1-1-2-2" data-name="season switcher crop row">
+<span class="chip-crop" data-kid="1-1-2-2-1" data-name="crop thumbnail chip"><img alt="Lúa" data-kid="1-1-2-2-1-1" data-name="rice crop icon image" src="assets/crop-lua.svg"/></span>
+<div data-kid="1-1-2-2-2" data-name="season crop info block"><div class="ss-name" data-kid="1-1-2-2-2-1" data-name="season crop name text">Lúa — Đông Xuân</div><div class="ss-meta" data-kid="1-1-2-2-2-2" data-name="season crop growth-stage meta">Ngày 56/125 · Đẻ nhánh</div></div>
+<i class="ti ti-chevron-down" data-kid="1-1-2-2-3" data-name="dropdown chevron icon"></i>
+</div>
+</button>
+<div class="nav-label" data-kid="1-1-3" data-name="teaching section label">Giảng dạy</div>
+<nav class="nav" data-kid="1-1-4" data-name="teaching navigation links">
+<a data-kid="1-1-4-1" data-name="class overview nav link with icon"><i class="ti ti-layout-dashboard" data-kid="1-1-4-1-1" data-name="dashboard layout icon"></i>Tổng quan lớp</a>
+<a data-kid="1-1-4-2" data-name="class listing nav link"><i class="ti ti-users" data-kid="1-1-4-2-1" data-name="users icon"></i>Lớp CSE122</a>
+<a data-kid="1-1-4-3" data-name="lectures nav link"><i class="ti ti-book" data-kid="1-1-4-3-1" data-name="book icon"></i>Bài giảng</a>
+<a class="on" data-kid="1-1-4-4" data-name="active review-and-grade nav link"><i class="ti ti-clipboard-check" data-kid="1-1-4-4-1" data-name="clipboard-check icon"></i>Duyệt &amp; chấm<span class="badge" data-kid="1-1-4-4-2" data-name="active tab pending-count badge">8</span></a>
+</nav>
+<div class="nav-label" data-kid="1-1-5" data-name="learning materials section label">Học liệu</div>
+<nav class="nav" data-kid="1-1-6" data-name="learning materials navigation links">
+<a data-kid="1-1-6-1" data-name="crop library nav link"><i class="ti ti-leaf" data-kid="1-1-6-1-1" data-name="leaf icon"></i>Thư viện cây trồng</a>
+<a data-kid="1-1-6-2" data-name="pest-disease library nav link"><i class="ti ti-microscope" data-kid="1-1-6-2-1" data-name="microscope icon"></i>Thư viện sâu bệnh</a>
+</nav>
+<div class="nav-label" data-kid="1-1-7" data-name="reports section label">Báo cáo</div>
+<nav class="nav" data-kid="1-1-8" data-name="reports navigation links">
+<a data-kid="1-1-8-1" data-name="class progress report nav link"><i class="ti ti-file-text" data-kid="1-1-8-1-1" data-name="file-text icon"></i>Tiến độ lớp</a>
+<a data-kid="1-1-8-2" data-name="activity log nav link"><i class="ti ti-history" data-kid="1-1-8-2-1" data-name="history icon"></i>Nhật ký hoạt động</a>
+</nav>
+<div class="side-foot" data-kid="1-1-9" data-name="sidebar footer user area">
+<div class="suser" data-kid="1-1-9-1" data-name="logged-in instructor profile row"><div class="av t" data-kid="1-1-9-1-1" data-name="instructor initials avatar">TM</div><div data-kid="1-1-9-1-2" data-name="instructor info block"><div class="su-name" data-kid="1-1-9-1-2-1" data-name="instructor name text">TS. Nguyễn Thị Mai</div><div class="su-role" data-kid="1-1-9-1-2-2" data-name="instructor role text">Giảng viên · CSE122</div></div></div>
+</div>
+</aside>
+<div class="main" data-kid="1-2" data-name="main content area">
+<header class="top" data-kid="1-2-1" data-name="top toolbar header">
+<div class="search" data-kid="1-2-1-1" data-name="global search field"><i class="ti ti-search" data-kid="1-2-1-1-1" data-name="magnifying glass search icon"></i><span data-kid="1-2-1-1-2" data-name="search placeholder text">Tìm sinh viên, nhật ký, bài nộp</span><kbd data-kid="1-2-1-1-3" data-name="keyboard shortcut hint">Ctrl K</kbd></div>
+<div class="top-right" data-kid="1-2-1-2" data-name="top-right toolbar controls">
+<button class="icon-btn" data-kid="1-2-1-2-1" data-name="notifications icon button"><i class="ti ti-bell" data-kid="1-2-1-2-1-1" data-name="bell notify icon"></i><span class="dot" data-kid="1-2-1-2-1-2" data-name="unread-nagat notification dot"></span></button>
+<button class="icon-btn" data-kid="1-2-1-2-2" data-name="help icon button"><i class="ti ti-help-circle" data-kid="1-2-1-2-2-1" data-name="help-circle icon"></i></button>
+<div class="avatar" data-kid="1-2-1-2-3" data-name="current user initials avatar">TM</div>
+</div>
+</header>
+<div class="content" data-kid="1-2-2" data-name="main content scroll region">
+<div class="page-head" data-kid="1-2-2-1" data-name="page heading with actions bar">
+<div data-kid="1-2-2-1-1" data-name="page title block">
+<h1 data-kid="1-2-2-1-1-1" data-name="page headline">Duyệt nhật ký &amp; chấm bài</h1>
+<div class="meta" data-kid="1-2-2-1-1-2" data-name="page summary meta text">Vụ Lúa — Đông Xuân 2026 · 6 nhật ký chờ duyệt · 2 bài nộp cần chấm</div>
+</div>
+<div class="actions" data-kid="1-2-2-1-2" data-name="page action buttons row">
+<button class="btn" data-kid="1-2-2-1-2-1" data-name="filter by group button"><i class="ti ti-filter" data-kid="1-2-2-1-2-1-1" data-name="filter funnel icon"></i>Lọc theo nhóm</button>
+<button class="btn" data-kid="1-2-2-1-2-2" data-name="bulk approve button"><i class="ti ti-checks" data-kid="1-2-2-1-2-2-1" data-name="checks icon"></i>Duyệt hàng loạt</button>
+</div>
+</div>
+<div data-kid="1-2-2-2" data-name="queue and detail two-column layout" style="display:grid;grid-template-columns:424px minmax(0,1fr);gap:16px;flex:1;min-height:0">
+<section class="panel" data-kid="1-2-2-2-1" data-name="review queue panel" style="display:flex;flex-direction:column;min-height:0">
+<div class="p-head" data-kid="1-2-2-2-1-1" data-name="queue panel header" style="padding-bottom:10px">
+<div data-kid="1-2-2-2-1-1-1" data-name="queue title block">
+<h2 class="h2" data-kid="1-2-2-2-1-1-1-1" data-name="queue titled heading">Hàng đợi · 8</h2>
+<div class="micro" data-kid="1-2-2-2-1-1-1-2" data-name="queue sort meta subtitle" style="margin-top:4px">Sắp theo thời gian gửi</div>
+</div>
+</div>
+<div class="tabs" data-kid="1-2-2-2-1-2" data-name="queue tab filters">
+<span class="tab on" data-kid="1-2-2-2-1-2-1" data-name="active journals tab">Nhật ký 6</span>
+<span class="tab" data-kid="1-2-2-2-1-2-2" data-name="submissions tab">Bài nộp 2</span>
+<span class="tab" data-kid="1-2-2-2-1-2-3" data-name="approved journal tab">Đã duyệt 90</span>
+</div>
+<div class="item sel" data-kid="1-2-2-2-1-3" data-name="selected queue list item">
+<span class="av" data-kid="1-2-2-2-1-3-1" data-name="student initials avatar">ĐA</span>
+<div class="tx" data-kid="1-2-2-2-1-3-2" data-name="queue item text container">
+<div class="t1" data-kid="1-2-2-2-1-3-2-1" data-name="queue item student name line">Trần Huy Đức An</div>
+<div class="t2" data-kid="1-2-2-2-1-3-2-2" data-name="queue item task summary line">Bón phân đợt 1 · 10 kg NPK / 500 m²</div>
+</div>
+<div class="rt num" data-kid="1-2-2-2-1-3-3" data-name="queue item timestamp">13/03<br data-kid="1-2-2-2-1-3-3-1" data-name="line break"/>16:42</div>
+</div>
+<div class="item" data-kid="1-2-2-2-1-4" data-name="second queue list item">
+<span class="av" data-kid="1-2-2-2-1-4-1" data-name="student initials avatar">LH</span>
+<div class="tx" data-kid="1-2-2-2-1-4-2" data-name="queue item text container">
+<div class="t1" data-kid="1-2-2-2-1-4-2-1" data-name="queue item student name line">Lê Thị Hoa <span class="chip over" data-kid="1-2-2-2-1-4-2-1-1" data-name="missing-photo status chip">Thiếu ảnh</span></div>
+<div class="t2" data-kid="1-2-2-2-1-4-2-2" data-name="queue item task summary line">Tưới nước ruộng · mực nước 4 cm</div>
+</div>
+<div class="rt num" data-kid="1-2-2-2-1-4-3" data-name="queue item timestamp">14/03<br data-kid="1-2-2-2-1-4-3-1" data-name="line break"/>07:10</div>
+</div>
+<div class="item" data-kid="1-2-2-2-1-5" data-name="third queue list item">
+<span class="av" data-kid="1-2-2-2-1-5-1" data-name="student initials avatar">MK</span>
+<div class="tx" data-kid="1-2-2-2-1-5-2" data-name="queue item text container">
+<div class="t1" data-kid="1-2-2-2-1-5-2-1" data-name="queue item student name line">Phạm Minh Khoa</div>
+<div class="t2" data-kid="1-2-2-2-1-5-2-2" data-name="queue item task summary line">Làm cỏ đợt 2 · dọn cỏ bờ thửa</div>
+</div>
+<div class="rt num" data-kid="1-2-2-2-1-5-3" data-name="queue item timestamp">15/03<br data-kid="1-2-2-2-1-5-3-1" data-name="line break"/>15:30</div>
+</div>
+<div class="item" data-kid="1-2-2-2-1-6" data-name="fourth queue list item">
+<span class="av" data-kid="1-2-2-2-1-6-1" data-name="student initials avatar">VT</span>
+<div class="tx" data-kid="1-2-2-2-1-6-2" data-name="queue item text container">
+<div class="t1" data-kid="1-2-2-2-1-6-2-1" data-name="queue item student name line">Vũ Thu Trang</div>
+<div class="t2" data-kid="1-2-2-2-1-6-2-2" data-name="queue item task summary line">Kiểm tra sâu bệnh · 22/50 khóm</div>
+</div>
+<div class="rt num" data-kid="1-2-2-2-1-6-3" data-name="queue item timestamp">15/03<br data-kid="1-2-2-2-1-6-3-1" data-name="line break"/>09:05</div>
+</div>
+<div class="item" data-kid="1-2-2-2-1-7" data-name="fifth queue list item">
+<span class="av" data-kid="1-2-2-2-1-7-1" data-name="student initials avatar">NB</span>
+<div class="tx" data-kid="1-2-2-2-1-7-2" data-name="queue item text container">
+<div class="t1" data-kid="1-2-2-2-1-7-2-1" data-name="queue item student name line">Nguyễn Văn Bình</div>
+<div class="t2" data-kid="1-2-2-2-1-7-2-2" data-name="queue item task summary line">Bón phân đợt 1 · 12 kg NPK / 500 m²</div>
+</div>
+<div class="rt num" data-kid="1-2-2-2-1-7-3" data-name="queue item timestamp">15/03<br data-kid="1-2-2-2-1-7-3-1" data-name="line break"/>17:20</div>
+</div>
+<div class="q-foot" data-kid="1-2-2-2-1-8" data-name="queue pagination footer">
+<span class="micro num" data-kid="1-2-2-2-1-8-1" data-name="queue page counter text">5 / 8 mục</span>
+<button class="btn sm" data-kid="1-2-2-2-1-8-2" data-name="go to next page button">Trang tiếp <i class="ti ti-arrow-right" data-kid="1-2-2-2-1-8-2-1" data-name="right arrow icon"></i></button>
+</div>
+</section>
+<section class="panel" data-kid="1-2-2-2-2" data-name="detail panel" style="display:flex;flex-direction:column;min-height:0">
+<div class="r-head" data-kid="1-2-2-2-2-1" data-name="detail panel header">
+<div data-kid="1-2-2-2-2-1-1" data-name="detail header info block">
+<h2 data-kid="1-2-2-2-2-1-1-1" data-name="detail record title">Bón phân đợt 1 — Trần Huy Đức An</h2>
+<div class="sub num" data-kid="1-2-2-2-2-1-1-2" data-name="detail record context meta">Gửi 13/03 · 16:42 · Nhóm 3 · Ô thực hành số 3 · Đẻ nhánh</div>
+</div>
+<div data-kid="1-2-2-2-2-1-2" data-name="detail actions group" style="display:flex;gap:6px;align-items:center">
+<span class="chip pend" data-kid="1-2-2-2-2-1-2-1" data-name="status pending approval chip"><span class="dot" data-kid="1-2-2-2-2-1-2-1-1" data-name="status dot indicator"></span>Chờ duyệt</span>
+<button class="btn sm" data-kid="1-2-2-2-2-1-2-2" data-name="history button"><i class="ti ti-clock" data-kid="1-2-2-2-2-1-2-2-1" data-name="clock icon"></i>Lịch sử</button>
+</div>
+</div>
+<div class="evi" data-kid="1-2-2-2-2-2" data-name="evidence photos strip">
+<img alt="Minh chứng: hàng lúa sau khi bón phân" data-kid="1-2-2-2-2-2-1" data-name="evidence photo 1 image" decoding="async" loading="lazy" src="assets/img/photo-2.jpg"/>
+<img alt="Minh chứng: mực nước ruộng sau bón" data-kid="1-2-2-2-2-2-2" data-name="evidence photo 2 image" decoding="async" loading="lazy" src="assets/img/photo-1.jpg"/>
+<span class="addph" data-kid="1-2-2-2-2-2-3" data-name="add evidence photo placeholder"><i class="ti ti-photo" data-kid="1-2-2-2-2-2-3-1" data-name="photo icon"></i></span>
+</div>
+<div class="fgrid" data-kid="1-2-2-2-2-3" data-name="record fact grid">
+<div data-kid="1-2-2-2-2-3-1" data-name="execution date field"><span data-kid="1-2-2-2-2-3-1-1" data-name="execution date label">Ngày thực hiện</span><b class="num" data-kid="1-2-2-2-2-3-1-2" data-name="execution date value">13/03 · 16:10</b></div>
+<div data-kid="1-2-2-2-2-3-2" data-name="input material field"><span data-kid="1-2-2-2-2-3-2-1" data-name="input material label">Vật tư</span><b data-kid="1-2-2-2-2-3-2-2" data-name="input material value">NPK 16-16-8</b></div>
+<div data-kid="1-2-2-2-2-3-3" data-name="application quantity field"><span data-kid="1-2-2-2-2-3-3-1" data-name="application quantity label">Lượng</span><b class="num" data-kid="1-2-2-2-2-3-3-2" data-name="application quantity value">10 kg / 500 m²</b></div>
+<div data-kid="1-2-2-2-2-3-4" data-name="water level field"><span data-kid="1-2-2-2-2-3-4-1" data-name="water level label">Mực nước sau bón</span><b class="num" data-kid="1-2-2-2-2-3-4-2" data-name="water level value">3 cm</b></div>
+</div>
+<div class="note-m" data-kid="1-2-2-2-2-4" data-name="record text notes">Rải đều hai bên hàng lúa, tránh để phân dính lá. Mưa nhẹ sau bón 2 giờ.</div>
+<div class="sec" data-kid="1-2-2-2-2-5" data-name="scoring section" style="border-bottom:0;padding-bottom:0">
+<div class="sec-t" data-kid="1-2-2-2-2-5-1" data-name="scoring section header">
+<b data-kid="1-2-2-2-2-5-1-1" data-name="scoring criterion title">Chấm theo 4 tiêu chí</b>
+<span data-kid="1-2-2-2-2-5-1-2" data-name="scoring total summary">Tổng 86 / 100 · điểm 8,6</span>
+</div>
+<div class="rub" data-kid="1-2-2-2-2-5-2" data-name="criterion 1 scoring row">
+<div class="nm" data-kid="1-2-2-2-2-5-2-1" data-name="criterion 1 name and hint">Đúng giai đoạn kỹ thuật<span data-kid="1-2-2-2-2-5-2-1-1" data-name="criterion 1 hint text">Bón đợt 1 trong đẻ nhánh, đúng lịch</span></div>
+<span class="max num" data-kid="1-2-2-2-2-5-2-2" data-name="criterion 1 max points">25</span>
+<div class="score on num" data-kid="1-2-2-2-2-5-2-3" data-name="criterion 1 score value">25</div>
+</div>
+<div class="rub" data-kid="1-2-2-2-2-5-3" data-name="criterion 2 scoring row">
+<div class="nm" data-kid="1-2-2-2-2-5-3-1" data-name="criterion 2 name and hint">Số đo đầy đủ<span data-kid="1-2-2-2-2-5-3-1-1" data-name="criterion 2 hint text">Lượng phân, diện tích, mực nước</span></div>
+<span class="max num" data-kid="1-2-2-2-2-5-3-2" data-name="criterion 2 max points">25</span>
+<div class="score on num" data-kid="1-2-2-2-2-5-3-3" data-name="criterion 2 score value">23</div>
+</div>
+<div class="rub" data-kid="1-2-2-2-2-5-4" data-name="criterion 3 scoring row">
+<div class="nm" data-kid="1-2-2-2-2-5-4-1" data-name="criterion 3 name and hint">Ảnh minh chứng<span data-kid="1-2-2-2-2-5-4-1-1" data-name="criterion 3 hint text">2 ảnh, thấy rõ hàng lúa và mực nước</span></div>
+<span class="max num" data-kid="1-2-2-2-2-5-4-2" data-name="criterion 3 max points">25</span>
+<div class="score on num" data-kid="1-2-2-2-2-5-4-3" data-name="criterion 3 score value">19</div>
+</div>
+<div class="rub" data-kid="1-2-2-2-2-5-5" data-name="criterion 4 scoring row">
+<div class="nm" data-kid="1-2-2-2-2-5-5-1" data-name="criterion 4 name and hint">Ghi chú rõ ràng<span data-kid="1-2-2-2-2-5-5-1-1" data-name="criterion 4 hint text">Có cách rải, thời điểm mưa</span></div>
+<span class="max num" data-kid="1-2-2-2-2-5-5-2" data-name="criterion 4 max points">25</span>
+<div class="score on num" data-kid="1-2-2-2-2-5-5-3" data-name="criterion 4 score value">19</div>
+</div>
+</div>
+<div class="sec" data-kid="1-2-2-2-2-6" data-name="comment section">
+<div class="sec-t" data-kid="1-2-2-2-2-6-1" data-name="comment section header"><b data-kid="1-2-2-2-2-6-1-1" data-name="comment section title">Nhận xét</b><span data-kid="1-2-2-2-2-6-1-2" data-name="comment template options label">Mẫu có sẵn</span></div>
+<div class="tpl" data-kid="1-2-2-2-2-6-2" data-name="comment template chips">
+<span data-kid="1-2-2-2-2-6-2-1" data-name="comment template chip">Đủ số đo</span>
+<span data-kid="1-2-2-2-2-6-2-2" data-name="comment template chip">Bổ sung ảnh trước bón</span>
+<span data-kid="1-2-2-2-2-6-2-3" data-name="comment template chip">Sai liều so với hướng dẫn</span>
+<span data-kid="1-2-2-2-2-6-2-4" data-name="comment template chip">Thiếu ghi chú thời tiết</span>
+</div>
+<textarea class="ta" data-kid="1-2-2-2-2-6-3" data-name="instructor comment input textarea">Số đo và ảnh đạt yêu cầu. Bổ sung ảnh chụp bao phân trước khi rải cho bản ghi lần sau.</textarea>
+</div>
+<div class="acts-row" data-kid="1-2-2-2-2-7" data-name="record action button row">
+<div class="sum" data-kid="1-2-2-2-2-7-1" data-name="grade summary text">Điểm quá trình sau duyệt <b data-kid="1-2-2-2-2-7-1-1" data-name="grade summary number">8,6</b> / 10</div>
+<button class="btn" data-kid="1-2-2-2-2-7-2" data-name="request supplement button"><i class="ti ti-arrow-back-up" data-kid="1-2-2-2-2-7-2-1" data-name="back-up arrow icon"></i>Yêu cầu bổ sung</button>
+<button class="btn" data-kid="1-2-2-2-2-7-3" data-name="grade record button"><i class="ti ti-pencil" data-kid="1-2-2-2-2-7-3-1" data-name="pencil icon"></i>Chấm điểm</button>
+<button class="btn pri" data-kid="1-2-2-2-2-7-4" data-name="primary approve record button"><i class="ti ti-check" data-kid="1-2-2-2-2-7-4-1" data-name="checkmark icon"></i>Duyệt nhật ký</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

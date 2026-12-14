@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <path id="grain" d="M 0,-5 C 2.7,-2.6 2.7,2.6 0,5 C -2.7,2.6 -2.7,-2.6 0,-5 Z" fill="#e0c05a" stroke="#12432e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- Leaves crossing behind -->
+  <g id="leaves" fill="#7fcfa3" stroke="#12432e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper left narrow leaf -->
+    <path d="M 61 70 C 48 56 34 40 25 28 C 37 44 49 60 61 77 Z"/>
+    <!-- Upper right narrow leaf -->
+    <path d="M 66 66 C 79 52 89 38 98 28 C 88 44 77 60 66 74 Z"/>
+    <!-- Lower left arching leaf -->
+    <path d="M 59 86 C 42 86 26 80 16 70 C 28 88 45 96 60 96 Z"/>
+    <!-- Lower right arching leaf -->
+    <path d="M 67 82 C 82 80 98 74 112 66 C 98 84 82 92 66 92 Z"/>
+  </g>
+
+  <!-- Stalks -->
+  <g id="stalks" fill="#22885a" stroke="#12432e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left stalk -->
+    <path d="M 61 106 C 59 88 52 72 41 52 L 43.4 51 C 54.4 71 61.2 87 63 106 Z"/>
+    <!-- Center stalk -->
+    <path d="M 62.6 106 C 62.5 86 61.5 66 59 40 L 61.4 39.8 C 64 66 65 86 65.4 106 Z"/>
+    <!-- Right stalk -->
+    <path d="M 65 106 C 66.5 88 74 72 85 47 L 87.4 48 C 76.2 73 68.5 89 67 106 Z"/>
+    <!-- Base sheaf collar -->
+    <path d="M 59 105 C 59 104 69 104 69 105 L 68 112 C 68 113 60 113 60 112 Z"/>
+  </g>
+
+  <!-- Grains -->
+  <g id="grains">
+    <!-- Left panicle (gently bent left) -->
+    <use href="#grain" transform="translate(48, 54) rotate(-30)"/>
+    <use href="#grain" transform="translate(43, 47) rotate(-55)"/>
+    <use href="#grain" transform="translate(47, 41) rotate(-40)"/>
+    <use href="#grain" transform="translate(39, 43) rotate(-75)"/>
+    <use href="#grain" transform="translate(35, 50) rotate(-110)"/>
+    <use href="#grain" transform="translate(31, 58) rotate(-140)"/>
+
+    <!-- Center panicle (tallest, upright with gentle nod) -->
+    <use href="#grain" transform="translate(64, 52) rotate(15)"/>
+    <use href="#grain" transform="translate(57, 48) rotate(-20)"/>
+    <use href="#grain" transform="translate(63, 42) rotate(18)"/>
+    <use href="#grain" transform="translate(56, 38) rotate(-25)"/>
+    <use href="#grain" transform="translate(61, 31) rotate(10)"/>
+    <use href="#grain" transform="translate(54, 28) rotate(-30)"/>
+    <use href="#grain" transform="translate(51, 21) rotate(-55)"/>
+
+    <!-- Right heavy panicle (full, leaning and arching right) -->
+    <use href="#grain" transform="translate(74, 52) rotate(32)"/>
+    <use href="#grain" transform="translate(78, 44) rotate(42)"/>
+    <use href="#grain" transform="translate(84, 48) rotate(55)"/>
+    <use href="#grain" transform="translate(83, 38) rotate(48)"/>
+    <use href="#grain" transform="translate(90, 42) rotate(70)"/>
+    <use href="#grain" transform="translate(89, 34) rotate(65)"/>
+    <use href="#grain" transform="translate(96, 40) rotate(95)"/>
+    <use href="#grain" transform="translate(96, 49) rotate(110)"/>
+    <use href="#grain" transform="translate(102, 54) rotate(125)"/>
+    <use href="#grain" transform="translate(96, 61) rotate(140)"/>
+    <use href="#grain" transform="translate(101, 67) rotate(155)"/>
+    <use href="#grain" transform="translate(95, 74) rotate(170)"/>
+  </g>
+</svg>

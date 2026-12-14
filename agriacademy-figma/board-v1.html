@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriAcademy — Figma Mockup Board</title>
+  <link rel="stylesheet" href="board.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="topbar">
+      <div class="figma-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="file-meta">
+        <span class="name">AgriAcademy — CSE122 · BTL-31</span>
+        <span class="draft">Draft</span>
+      </div>
+      <div class="top-center">
+        <button class="on">Design</button>
+        <button>Prototype</button>
+        <button>Inspect</button>
+      </div>
+      <div class="top-right">
+        <a class="share-btn" style="background:#1a6642;text-decoration:none" href="board-v2.html" title="Bản thiết kế lại v2 (Kombai)">Bản v2 ↗</a>
+        <div class="zoom-group">
+          <button id="zoomOut" title="Thu nhỏ">−</button>
+          <span class="level" id="zoomLevel">50%</span>
+          <button id="zoomIn" title="Phóng to">+</button>
+        </div>
+        <button class="share-btn">Share</button>
+        <div class="avatar">ĐA</div>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="panel">
+        <div class="panel-head">Pages</div>
+        <div class="tabs"><button class="on">Design</button><button>Assets</button></div>
+        <div class="page-list">
+          <a class="page-item on" href="#cover"><i data-lucide="file" class="i"></i> Cover <span class="cnt">1</span></a>
+          <a class="page-item" href="#visitor"><i data-lucide="globe" class="i"></i> 01 · Visitor <span class="cnt">2</span></a>
+          <a class="page-item" href="#student"><i data-lucide="graduation-cap" class="i"></i> 02 · Student <span class="cnt">4</span></a>
+          <a class="page-item" href="#teacher"><i data-lucide="presentation" class="i"></i> 03 · Teacher <span class="cnt">2</span></a>
+          <a class="page-item" href="#admin"><i data-lucide="shield-check" class="i"></i> 04 · Admin <span class="cnt">2</span></a>
+          <a class="page-item" href="#responsive"><i data-lucide="smartphone" class="i"></i> 05 · Responsive <span class="cnt">1</span></a>
+        </div>
+        <div class="panel-head" style="padding-top:10px">Layers</div>
+        <div class="layer-list">
+          <div class="layer-item"><span class="hash">#</span> Cover <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Visitor — Course Overview <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Visitor — Crop Library <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Student — Dashboard <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Student — Season Calendar <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Student — Crop Journal <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Student — Pest Diagnose <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Teacher — Dashboard <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Teacher — Grading <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Admin — Dashboard <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Admin — Pest Management <span class="typ">frame</span></div>
+          <div class="layer-item"><span class="hash">#</span> Mobile — Season Calendar <span class="typ">frame</span></div>
+        </div>
+      </aside>
+
+      <div class="canvas-wrap" id="canvas">
+        <div class="canvas-inner">
+          <div class="canvas-note">
+            <span class="tag">Mockup thử nghiệm</span>
+            <span>BTL-31 · AgriAcademy</span>
+            <span class="path">/ design / figma-board</span>
+            <span style="margin-left:auto">Không nộp LMS · Chỉ để xem và review</span>
+          </div>
+
+          <section class="section" id="cover">
+            <div class="section-label"><span class="dot"></span> Cover <span class="muted">Design system · 1 frame</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">AgriAcademy — Cover & Design System</span><span class="size">1440 × 900</span><a class="open" href="screens/cover.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport cover" style="width:648px;height:405px"><iframe src="screens/cover.html" loading="lazy" title="Cover"></iframe></div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="section" id="visitor">
+            <div class="section-label"><span class="dot"></span> 01 · Visitor <span class="muted">Public pages · 2 frames</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Visitor — Course Overview</span><span class="size">1280 × 800</span><a class="open" href="screens/visitor-overview.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/visitor-overview.html" loading="lazy" title="Visitor Course Overview"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Visitor — Crop Library</span><span class="size">1280 × 800</span><a class="open" href="screens/visitor-crop-library.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/visitor-crop-library.html" loading="lazy" title="Visitor Crop Library"></iframe></div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="section" id="student">
+            <div class="section-label"><span class="dot"></span> 02 · Student <span class="muted">Học tập & thực hành · 4 frames</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Student — Dashboard</span><span class="size">1280 × 800</span><a class="open" href="screens/student-dashboard.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/student-dashboard.html" loading="lazy" title="Student Dashboard"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Student — Season Calendar</span><span class="size">1280 × 800</span><a class="open" href="screens/student-season-calendar.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/student-season-calendar.html" loading="lazy" title="Student Season Calendar"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Student — Crop Journal</span><span class="size">1280 × 800</span><a class="open" href="screens/student-crop-journal.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/student-crop-journal.html" loading="lazy" title="Student Crop Journal"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Student — Pest Diagnose</span><span class="size">1280 × 800</span><a class="open" href="screens/student-pest-diagnose.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/student-pest-diagnose.html" loading="lazy" title="Student Pest Diagnose"></iframe></div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="section" id="teacher">
+            <div class="section-label"><span class="dot"></span> 03 · Teacher <span class="muted">Giảng dạy & chấm bài · 2 frames</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Teacher — Dashboard</span><span class="size">1280 × 800</span><a class="open" href="screens/teacher-dashboard.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/teacher-dashboard.html" loading="lazy" title="Teacher Dashboard"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Teacher — Grading</span><span class="size">1280 × 800</span><a class="open" href="screens/teacher-grading.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/teacher-grading.html" loading="lazy" title="Teacher Grading"></iframe></div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="section" id="admin">
+            <div class="section-label"><span class="dot"></span> 04 · Admin <span class="muted">Quản trị & duyệt nội dung · 2 frames</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Admin — Dashboard</span><span class="size">1280 × 800</span><a class="open" href="screens/admin-dashboard.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/admin-dashboard.html" loading="lazy" title="Admin Dashboard"></iframe></div>
+              </figure>
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Admin — Pest Management</span><span class="size">1280 × 800</span><a class="open" href="screens/admin-pest-management.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport" style="width:576px;height:360px"><iframe src="screens/admin-pest-management.html" loading="lazy" title="Admin Pest Management"></iframe></div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="section" id="responsive">
+            <div class="section-label"><span class="dot"></span> 05 · Responsive <span class="muted">Mobile · 1 frame</span></div>
+            <div class="frames">
+              <figure class="frame-card">
+                <figcaption class="frame-label"><span class="nm">Mobile — Season Calendar</span><span class="size">390 × 844</span><a class="open" href="screens/mobile-season-calendar.html" target="_blank">Mở ↗</a></figcaption>
+                <div class="frame-viewport mobile" id="mobileFrame" style="width:234px;height:506px"><iframe src="screens/mobile-season-calendar.html" loading="lazy" title="Mobile Season Calendar"></iframe></div>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="panel right">
+        <div class="panel-head">Design</div>
+        <div class="prop-section">
+          <div class="prop-title">Frame</div>
+          <div class="prop-row"><span>Kích thước</span><b>1280 × 800</b></div>
+          <div class="prop-row"><span>Layout</span><b>Desktop · 12 col</b></div>
+          <div class="prop-row"><span>Responsive</span><b>390 / 768 / 1280</b></div>
+          <div class="prop-row"><span>Grid</span><b>24 px gutter</b></div>
+        </div>
+        <div class="prop-section">
+          <div class="prop-title">Màu sắc</div>
+          <div class="swatches">
+            <div class="swatch" style="background:#103a29" title="#103A29"></div>
+            <div class="swatch" style="background:#1d6b47" title="#1D6B47"></div>
+            <div class="swatch" style="background:#2fa36b" title="#2FA36B"></div>
+            <div class="swatch" style="background:#dd9a32" title="#DD9A32"></div>
+            <div class="swatch" style="background:#f4f7f1" title="#F4F7F1"></div>
+          </div>
+        </div>
+        <div class="prop-section">
+          <div class="prop-title">Typography</div>
+          <div class="type-row"><b style="font-size:15px">Be Vietnam Pro</b><span>Display</span></div>
+          <div class="type-row"><b style="font-size:10px">700 · 23/28</b><span>Heading</span></div>
+          <div class="type-row"><b style="font-size:9px">500 · 12/18</b><span>Body</span></div>
+          <div class="type-row"><b style="font-size:8px">600 · 9/13</b><span>Caption</span></div>
+        </div>
+        <div class="prop-section">
+          <div class="prop-title">Ghi chú</div>
+          <div class="note-box"><b>Đây là mockup thử nghiệm.</b><br>Chưa lưu link vào mục 19 Figma / Canva của LMS. Mở từng frame để xem full-size, hoặc dùng các file HTML trong thư mục <b>screens/</b>.</div>
+        </div>
+        <div class="right-foot">AgriAcademy · BTL-31<br>Thiết kế cho CSE122 — không phải sản phẩm thương mại.</div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>

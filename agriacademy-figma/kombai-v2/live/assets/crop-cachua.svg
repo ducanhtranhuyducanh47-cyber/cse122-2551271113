@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Style definitions for consistent strokes -->
+    <style>
+      .stroke-main {
+        stroke: #12432e;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .leaf {
+        fill: #22885a;
+        stroke: #12432e;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+      }
+      .fruit {
+        fill: #c2503a;
+        stroke: #12432e;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+      }
+      .highlight {
+        fill: #e2795f;
+      }
+      .stem-line {
+        fill: none;
+        stroke: #12432e;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Curled Tendril at top -->
+  <path class="stem-line" d="M 64 25 C 64 16, 73 14, 76 19 C 78 22.5, 75 26, 72 25 C 70 24.2, 70.5 21.5, 73 21.5" />
+
+  <!-- Main Central Stem (with subtle organic curve) -->
+  <path class="stem-line" d="M 64 114 C 64 96, 63.5 60, 64 25" />
+
+  <!-- Fruit Stalks branching off main stem -->
+  <!-- Top Fruit Stalk -->
+  <path class="stem-line" d="M 64 36 C 64 39, 64 41, 64 43" />
+  <!-- Bottom-Left Fruit Stalk -->
+  <path class="stem-line" d="M 64 68 C 55 68, 47 70, 44 76" />
+  <!-- Right Fruit Stalk -->
+  <path class="stem-line" d="M 64 54 C 74 54, 82 56, 84 62" />
+
+  <!-- Leaves along the stem -->
+  <!-- Leaf 1: Top Left angled up -->
+  <path class="leaf" d="M 64 32 C 55 27, 47 28, 44 33 C 48 39, 56 38, 64 34 Z" />
+  <path class="stem-line" d="M 64 33 C 57 32, 50 32, 45 33" stroke-width="1.2" />
+
+  <!-- Leaf 2: Top Right angled up -->
+  <path class="leaf" d="M 64 28 C 72 23, 81 25, 85 31 C 80 36, 71 34, 64 30 Z" />
+  <path class="stem-line" d="M 64 29 C 71 28, 78 28, 84 31" stroke-width="1.2" />
+
+  <!-- Leaf 3: Mid-Left pointing outward -->
+  <path class="leaf" d="M 64 50 C 51 46, 38 48, 33 55 C 40 61, 53 58, 64 52 Z" />
+  <path class="stem-line" d="M 64 51 C 53 51, 42 53, 34 55" stroke-width="1.2" />
+
+  <!-- Leaf 4: Lower Right pointing outward -->
+  <path class="leaf" d="M 64 80 C 76 76, 89 80, 95 88 C 87 93, 74 90, 64 83 Z" />
+  <path class="stem-line" d="M 64 82 C 75 82, 86 85, 94 88" stroke-width="1.2" />
+
+  <!-- Leaf 5: Bottom Left resting leaf -->
+  <path class="leaf" d="M 64 97 C 53 94, 43 99, 38 106 C 47 110, 58 105, 64 99 Z" />
+  <path class="stem-line" d="M 64 98 C 55 98, 46 102, 39 106" stroke-width="1.2" />
+
+  <!-- FRUIT 1: Top Tomato (Smallest: radius ~11.5px, center 64, 53) -->
+  <g>
+    <!-- Tomato Body -->
+    <circle class="fruit" cx="64" cy="53" r="11.5" />
+    <!-- Highlight shape -->
+    <path class="highlight" d="M 59 47 C 62 44.5, 66 44.5, 69 46.5 C 68 49, 64 48, 60 50 C 59.2 49, 58.8 48, 59 47 Z" />
+    <!-- Calyx (sepal crown) -->
+    <path class="leaf" d="M 64 43.5 L 65.5 40 L 63.5 42 L 61 39.5 L 62.5 42.5 L 59 42.5 L 62.5 44 L 62 46.5 L 64 44.5 L 66 46.5 L 65.5 44 L 69 42.5 L 65.5 42.5 L 67 39.5 L 64.5 42 Z" />
+  </g>
+
+  <!-- FRUIT 2: Middle-Right Tomato (Medium: radius ~14px, center 85, 75) -->
+  <g>
+    <!-- Tomato Body -->
+    <circle class="fruit" cx="85" cy="75" r="14" />
+    <!-- Highlight shape -->
+    <path class="highlight" d="M 79 67 C 83 64, 89 64.5, 92 67 C 90 70.5, 85 69.5, 80 72 C 79 70.5, 78.5 68.5, 79 67 Z" />
+    <!-- Calyx (sepal crown) -->
+    <path class="leaf" d="M 84.5 62.5 L 86 58.5 L 84 61 L 81 58.5 L 83 62 L 78.5 61.5 L 82.5 63.5 L 81.5 67 L 84.5 64.5 L 87 67 L 86.5 64 L 90.5 62.5 L 86.5 62 L 88.5 58.5 L 85.5 61.5 Z" />
+  </g>
+
+  <!-- FRUIT 3: Lower-Left Tomato (Largest: radius ~16.5px, center 42, 91) -->
+  <g>
+    <!-- Tomato Body -->
+    <circle class="fruit" cx="42" cy="91" r="16.5" />
+    <!-- Highlight shape -->
+    <path class="highlight" d="M 35 81.5 C 40 78, 47 78.5, 51 81.5 C 48.5 85.5, 42 84.5, 36.5 87.5 C 35.2 85.5, 34.5 83.5, 35 81.5 Z" />
+    <!-- Calyx (sepal crown) -->
+    <path class="leaf" d="M 43 76 L 45 71 L 42.5 74.5 L 39 71.5 L 41.5 75.5 L 36.5 75 L 41 77.5 L 39.5 81.5 L 43 78.5 L 46 81.5 L 45.5 78 L 50 76.5 L 45.5 76 L 48 71.5 L 44.5 75 Z" />
+  </g>
+</svg>

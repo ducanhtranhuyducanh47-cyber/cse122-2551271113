@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgriAcademy — Screen Preview</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #fff; }
+    iframe { display: block; width: 1280px; height: 800px; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="frame" src="screens/visitor-overview.html"></iframe>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const screen = params.get('s');
+    if (screen) document.getElementById('frame').src = 'screens/' + screen + '.html';
+  </script>
+</body>
+</html>

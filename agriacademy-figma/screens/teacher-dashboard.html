@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan lớp — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="teacher" data-active="dashboard">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">CSE122-67ANM01 · Học kỳ 1 2026–2027</div>
+        <h1>Tổng quan lớp học</h1>
+        <p class="sub">Theo dõi tiến độ, bài chờ chấm và học liệu cần duyệt trong tuần.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="download" class="i"></i> Xuất báo cáo</button>
+        <button class="btn primary"><i data-lucide="plus" class="i"></i> Mở lớp học</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat"><div class="label">Lớp đang dạy</div><div class="value">3</div><div class="trend"><i data-lucide="users" class="i"></i> 128 sinh viên</div><div class="stat-ico"><i data-lucide="school" class="i"></i></div></div>
+      <div class="card stat amber"><div class="label">Bài chờ chấm</div><div class="value">24</div><div class="trend" style="color:#9a6210"><i data-lucide="clock" class="i"></i> 6 bài quá hạn</div><div class="stat-ico"><i data-lucide="clipboard-check" class="i"></i></div></div>
+      <div class="card stat blue"><div class="label">Tỷ lệ nộp bài</div><div class="value">86<small>%</small></div><div class="trend" style="color:#35648f"><i data-lucide="trending-up" class="i"></i> +4% so với tuần trước</div><div class="stat-ico"><i data-lucide="chart-no-axes-column" class="i"></i></div></div>
+      <div class="card stat violet"><div class="label">Học liệu chờ duyệt</div><div class="value">7</div><div class="trend" style="color:#62519c"><i data-lucide="sprout" class="i"></i> Cây trồng & sâu bệnh</div><div class="stat-ico"><i data-lucide="folder-check" class="i"></i></div></div>
+    </div>
+
+    <div class="grid g-2-1">
+      <div class="grid" style="gap:14px">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><div class="ico"><i data-lucide="chart-no-axes-column" class="i"></i></div><h2>Tiến độ nộp bài theo tuần</h2></div>
+            <div class="legend"><span><i style="background:#238654"></i> Đã nộp</span><span><i style="background:#d9e8dc"></i> Chưa nộp</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar"><b>82%</b><i style="height:64%"></i><span>Tuần 10</span></div>
+            <div class="bar"><b>76%</b><i style="height:58%"></i><span>Tuần 11</span></div>
+            <div class="bar"><b>91%</b><i style="height:74%"></i><span>Tuần 12</span></div>
+            <div class="bar"><b>86%</b><i style="height:67%"></i><span>Tuần 13</span></div>
+            <div class="bar"><b>94%</b><i style="height:79%"></i><span>Tuần 14</span></div>
+            <div class="bar"><b>88%</b><i style="height:70%"></i><span>Tuần 15</span></div>
+          </div>
+        </div>
+
+        <div class="card flush">
+          <div class="card-head" style="padding:14px 16px 0;margin-bottom:8px">
+            <div class="card-title"><div class="ico" style="background:var(--amber-100);color:#a56b14"><i data-lucide="clipboard-check" class="i"></i></div><h2>Bài nộp chờ chấm</h2></div>
+            <a class="btn ghost sm" href="teacher-grading.html">Chấm tất cả <i data-lucide="arrow-right" class="i"></i></a>
+          </div>
+          <table class="table">
+            <thead><tr><th>Sinh viên</th><th>Bài tập</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="who"><div class="mini-avatar">LH</div><div><b>Lưu Hồng Đức</b><span>2551271135</span></div></div></td><td>Bài 21 · Grid Areas</td><td>2 giờ trước</td><td><span class="pill amber">Chờ chấm</span></td><td><button class="btn sm">Chấm</button></td></tr>
+              <tr><td><div class="who"><div class="mini-avatar" style="background:var(--amber-100);color:#9a6210">NS</div><div><b>Nguyễn Đình Sang</b><span>2551271210</span></div></div></td><td>Bài 21 · Grid Areas</td><td>Hôm qua</td><td><span class="pill red">Quá hạn 1 ngày</span></td><td><button class="btn sm">Chấm</button></td></tr>
+              <tr><td><div class="who"><div class="mini-avatar" style="background:var(--blue-100);color:#35648f">ĐA</div><div><b>Trần Huy Đức An</b><span>2551271113</span></div></div></td><td>Bài 20 · SVG Filter</td><td>Hôm qua</td><td><span class="pill">Đã chấm</span></td><td><button class="btn sm">Xem</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid" style="gap:14px">
+        <div class="card">
+          <div class="card-head"><div class="card-title"><div class="ico" style="background:var(--blue-100);color:#35648f"><i data-lucide="calendar-clock" class="i"></i></div><h2>Lịch dạy hôm nay</h2></div><span class="tiny muted">14/12</span></div>
+          <div class="list-row"><div class="ic blue"><i data-lucide="presentation" class="i"></i></div><div class="tx"><b>Lý thuyết · CSS Grid</b><span>07:30 – 09:00 · Phòng A2-301</span></div><span class="pill blue">Sắp tới</span></div>
+          <div class="list-row"><div class="ic"><i data-lucide="laptop" class="i"></i></div><div class="tx"><b>Thực hành · BTL AgriAcademy</b><span>09:15 – 11:15 · Lab 2</span></div><span class="pill">Đang mở</span></div>
+          <div class="list-row"><div class="ic amber"><i data-lucide="messages-square" class="i"></i></div><div class="tx"><b>Office hours</b><span>14:00 – 15:00 · Online</span></div><span class="pill amber">3 đăng ký</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title"><div class="ico" style="background:var(--violet-100);color:#62519c"><i data-lucide="folder-check" class="i"></i></div><h2>Học liệu chờ duyệt</h2></div><a class="tiny strong" style="color:var(--green-700)" href="#">Tất cả</a></div>
+          <div class="list-row"><div class="ic">🌾</div><div class="tx grow"><b>Hồ sơ cây Lúa</b><span>SV Lưu Hồng Đức · 12/12</span></div><span class="pill amber">Chờ</span></div>
+          <div class="list-row"><div class="ic amber">🐛</div><div class="tx grow"><b>Sâu cuốn lá nhỏ</b><span>SV Nguyễn Đình Sang · 11/12</span></div><span class="pill amber">Chờ</span></div>
+          <div class="list-row"><div class="ic blue">🍅</div><div class="tx grow"><b>Bệnh mốc sương cà chua</b><span>SV Trần Huy Đức An · 10/12</span></div><span class="pill">Đã duyệt</span></div>
+          <div class="quote" style="margin-top:7px"><b>Gợi ý:</b> Duyệt học liệu trước buổi thực hành để sinh viên dùng được trong bài tập chẩn đoán.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

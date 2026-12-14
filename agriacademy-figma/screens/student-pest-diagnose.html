@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chẩn đoán sâu bệnh — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="student" data-active="diagnose">
+  <div id="screen-content">
+    <div class="page-head" style="margin-bottom:12px">
+      <div>
+        <div class="eyebrow">Thực hành · Nhận diện</div>
+        <h1>Chẩn đoán sâu bệnh</h1>
+        <p class="sub">Chọn cây trồng, mô tả triệu chứng và nhận gợi ý từ thư viện sâu bệnh của AgriAcademy.</p>
+      </div>
+      <div class="row">
+        <span class="pill blue"><i data-lucide="sparkles" class="i" style="width:12px;height:12px"></i> AI hỗ trợ · tham khảo</span>
+        <button class="btn"><i data-lucide="history" class="i"></i> Lịch sử</button>
+      </div>
+    </div>
+
+    <div class="grid g-3-2">
+      <div class="grid" style="gap:14px">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><div class="ico"><i data-lucide="scan-search" class="i"></i></div><h2>Mô tả triệu chứng</h2></div>
+          <span class="tiny muted">Bước 1 / 2</span>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Cây trồng <span style="color:var(--red)">*</span></label><select class="select"><option>Lúa — Đông Xuân 2026</option><option>Cà chua — Thu Đông 2026</option><option>Ngô — Xuân Hè 2027</option></select></div>
+          <div class="field"><label>Bộ phận bị ảnh hưởng</label><select class="select"><option>Lá</option><option>Thân</option><option>Rễ</option><option>Quả</option></select></div>
+        </div>
+        <div class="field">
+          <label>Triệu chứng quan sát được <span style="color:var(--red)">*</span></label>
+          <div class="chips">
+            <span class="chip on">Lá vàng</span>
+            <span class="chip on">Đốm nâu trên lá</span>
+            <span class="chip on">Lá quăn / cuốn</span>
+            <span class="chip">Sâu đục thân</span>
+            <span class="chip">Rễ thối</span>
+            <span class="chip">Quả rụng</span>
+            <span class="chip">Mốc trắng</span>
+          </div>
+        </div>
+        <div class="field"><label>Mô tả chi tiết</label><textarea class="textarea" style="min-height:56px">Lá lúa có đốm nâu nhỏ, mép lá bị cuốn vào trong. Xuất hiện rải rác trên ruộng từ 3 ngày trước, mật độ khoảng 5–7 lá bị ảnh hưởng mỗi m².</textarea></div>
+        <div class="field"><label>Ảnh triệu chứng</label>
+          <div class="row" style="gap:6px">
+            <div class="photo-a" style="width:54px;height:42px;border-radius:8px;display:grid;place-items:center;font-size:18px">🌾</div>
+            <div class="photo-b" style="width:54px;height:42px;border-radius:8px;display:grid;place-items:center;font-size:18px">🐛</div>
+            <div class="upload" style="flex:1;padding:8px;text-align:left;display:flex;align-items:center;gap:8px"><i data-lucide="image-plus" class="i" style="margin:0"></i><span>Thêm ảnh (tối đa 3)</span></div>
+          </div>
+        </div>
+        <div class="between" style="margin-top:12px">
+          <span class="tiny muted">Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán thực địa.</span>
+          <button class="btn primary"><i data-lucide="scan-search" class="i"></i> Chẩn đoán ngay</button>
+        </div>
+      </div>
+      <div class="card tight">
+          <div class="between" style="margin-bottom:4px"><h2>Kết quả khác có thể gặp</h2><span class="tiny muted">3 gợi ý</span></div>
+          <div class="other-result"><div class="emoji">🐛</div><div class="grow"><b>Bọ trĩ lúa</b><span>Lá vàng, xoăn đầu lá · khớp 61%</span></div><span class="pill amber">Trung bình</span></div>
+          <div class="other-result"><div class="emoji">🍄</div><div class="grow"><b>Bệnh đạo ôn</b><span>Đốm nâu hình thoi · khớp 54%</span></div><span class="pill red">Cao</span></div>
+          <div class="other-result"><div class="emoji">🪱</div><div class="grow"><b>Sâu đục thân</b><span>Thân rỗng, lá vàng · khớp 38%</span></div><span class="pill">Thấp</span></div>
+        </div>
+      </div>
+
+      <div class="card diagnose-result">
+          <div class="between" style="margin-bottom:10px">
+            <span class="pill">Kết quả gợi ý</span>
+            <span class="tiny muted">Cập nhật vừa xong</span>
+          </div>
+          <div class="result-head">
+            <div class="result-ico"><i data-lucide="bug" class="i"></i></div>
+            <div>
+              <h3>Sâu cuốn lá nhỏ</h3>
+              <div class="latin">Cnaphalocrocis medinalis</div>
+              <div class="confidence"><span>Độ khớp</span><div class="progress" style="width:86px"><span style="width:92%"></span></div><b style="font-size:9px;color:var(--green-700)">92%</b></div>
+            </div>
+          </div>
+          <div class="grid g2" style="gap:7px;margin:11px 0">
+            <div style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div class="tiny muted">Mức thiệt hại</div><div class="small strong" style="color:#a63d32;margin-top:2px">Cao</div></div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px"><div class="tiny muted">Giai đoạn dễ bị</div><div class="small strong" style="margin-top:2px">Đẻ nhánh – làm đòng</div></div>
+          </div>
+          <p class="small" style="line-height:1.6;color:var(--muted);margin:0 0 8px">Sâu non ăn phần thịt lá, cuốn lá thành ống. Mật độ 5–7 lá/m² có thể làm giảm năng suất 10–15% nếu không xử lý kịp.</p>
+          <div style="border-top:1px solid #e3ece5;padding-top:8px">
+            <div class="tiny strong" style="margin-bottom:2px">Biện pháp phòng trị</div>
+            <div class="remedy"><span class="n">1</span><div><b>Thăm đồng, ngắt ổ sâu</b><p>Kiểm tra 2 lần/tuần, ngắt bỏ lá cuốn có sâu non, tiêu hủy ngoài ruộng.</p></div></div>
+            <div class="remedy"><span class="n">2</span><div><b>Phun thuốc sinh học</b><p>Dùng Bacillus thuringiensis hoặc thuốc đặc trị theo liều khuyến cáo, phun chiều mát.</p></div></div>
+            <div class="remedy"><span class="n">3</span><div><b>Duy trì thiên địch</b><p>Hạn chế thuốc phổ rộng, bảo vệ ong ký sinh và nhện bắt mồi; ghi nhật ký theo dõi.</p></div></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary sm grow"><i data-lucide="notebook-pen" class="i"></i> Lưu vào nhật ký</button>
+            <button class="btn sm">Xem hồ sơ</button>
+          </div>
+          <div class="hr"></div>
+          <div class="between" style="margin-bottom:2px"><div class="tiny strong">Chẩn đoán gần đây</div><span class="tiny muted">2 kết quả</span></div>
+          <div class="other-result"><div class="emoji">🍄</div><div class="grow"><b>Bệnh đạo ôn</b><span>12/12 · Lúa · độ khớp 78%</span></div><span class="pill amber">Đã lưu</span></div>
+          <div class="other-result"><div class="emoji">🐛</div><div class="grow"><b>Bọ trĩ lúa</b><span>08/12 · Lúa · độ khớp 64%</span></div><span class="pill">Đã lưu</span></div>
+        </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

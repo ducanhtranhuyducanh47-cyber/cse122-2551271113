@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch mùa vụ — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+  <style>
+    .cal-head .today, .cal-cell.today { background: #fdf6e8; }
+    .cal-head .today { color: #9a6210; }
+    .cal-cell.today::after { content: ""; position: absolute; inset: 0; border-left: 1px dashed rgba(221,154,50,.45); border-right: 1px dashed rgba(221,154,50,.45); pointer-events: none; }
+  </style>
+</head>
+<body data-role="student" data-active="calendar">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Lập kế hoạch · Theo vùng</div>
+        <h1>Lịch mùa vụ</h1>
+        <p class="sub">Chọn cây trồng, vùng canh tác và năm để xem các giai đoạn. Kéo dời giai đoạn khi cần điều chỉnh.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="download" class="i"></i> Xuất lịch</button>
+        <button class="btn primary"><i data-lucide="plus" class="i"></i> Thêm vụ mùa</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:12px">
+      <div class="between wrap" style="gap:10px">
+        <div class="cal-toolbar">
+          <select class="select"><option>Tất cả cây trồng</option><option>Lúa</option><option>Cà chua</option><option>Ngô</option></select>
+          <select class="select"><option>Đồng bằng sông Hồng</option><option>Trung du miền núi</option><option>Tây Nguyên</option></select>
+          <select class="select"><option>Năm 2026</option><option>Năm 2027</option></select>
+        </div>
+        <div class="cal-legend">
+          <span><i style="background:#d9f0c8"></i> Gieo</span>
+          <span><i style="background:#c9ead9"></i> Chăm sóc</span>
+          <span><i style="background:#fbe6b9"></i> Bón phân</span>
+          <span><i style="background:#f7d0b5"></i> Thu hoạch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-shell" style="margin-bottom:12px">
+      <div class="cal-head">
+        <div>Cây trồng</div>
+        <div>T1</div><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div>
+        <div>T7</div><div>T8</div><div>T9</div><div>T10</div><div>T11</div><div class="today">T12</div>
+      </div>
+
+      <div class="cal-row">
+        <div class="cal-name"><span class="emoji">🌾</span><div><b>Lúa</b><span>Đông Xuân</span></div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell today"></div>
+        <div class="cal-bars">
+          <div class="cal-bar germ" style="grid-column:2 / span 1">Gieo</div>
+          <div class="cal-bar care" style="grid-column:3 / span 2">Chăm sóc</div>
+          <div class="cal-bar fert" style="grid-column:5 / span 1">Bón phân</div>
+          <div class="cal-bar harv" style="grid-column:6 / span 1">Thu hoạch</div>
+        </div>
+      </div>
+
+      <div class="cal-row">
+        <div class="cal-name"><span class="emoji">🍅</span><div><b>Cà chua</b><span>Thu Đông</span></div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell today"></div>
+        <div class="cal-bars">
+          <div class="cal-bar germ" style="grid-column:9 / span 1">Gieo</div>
+          <div class="cal-bar care" style="grid-column:10 / span 2">Chăm sóc</div>
+          <div class="cal-bar harv" style="grid-column:12 / span 1">Thu hoạch</div>
+        </div>
+      </div>
+
+      <div class="cal-row">
+        <div class="cal-name"><span class="emoji">🌽</span><div><b>Ngô</b><span>Xuân Hè</span></div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell today"></div>
+        <div class="cal-bars">
+          <div class="cal-bar germ" style="grid-column:1 / span 1">Gieo</div>
+          <div class="cal-bar care" style="grid-column:2 / span 2">Chăm sóc</div>
+          <div class="cal-bar fert" style="grid-column:4 / span 1">Bón phân</div>
+          <div class="cal-bar harv" style="grid-column:5 / span 1">Thu hoạch</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-3-2">
+      <div class="card tight">
+        <div class="card-head" style="margin-bottom:8px">
+          <div class="card-title"><div class="ico">🌾</div><div><h2>Lúa — Đông Xuân 2026</h2><div class="tiny muted" style="margin-top:2px">Đồng bằng sông Hồng · 135 ngày</div></div></div>
+          <span class="pill">Đang chăm sóc</span>
+        </div>
+        <div style="display:flex;gap:5px;margin-bottom:9px">
+          <div style="flex:1;height:7px;border-radius:99px;background:#d9f0c8"></div>
+          <div style="flex:2;height:7px;border-radius:99px;background:#c9ead9"></div>
+          <div style="flex:1;height:7px;border-radius:99px;background:#fbe6b9"></div>
+          <div style="flex:1;height:7px;border-radius:99px;background:#f7d0b5"></div>
+        </div>
+        <div class="between tiny muted" style="margin-bottom:9px"><span>Gieo 10/02</span><span>Chăm sóc 01/03 – 30/04</span><span>Thu hoạch 25/05</span></div>
+        <div class="row wrap" style="gap:6px">
+          <span class="tag">🌱 Gieo: 10/02 – 20/02</span>
+          <span class="tag">💧 Tưới: 2 lần/tuần</span>
+          <span class="tag">🧪 Bón phân: 05/05</span>
+          <span class="tag">🌾 Thu hoạch: 25/05</span>
+        </div>
+      </div>
+
+      <div class="card tight" style="background:linear-gradient(135deg,#f3fbf5,#fff)">
+        <div class="card-head" style="margin-bottom:7px">
+          <div class="card-title"><div class="ico" style="background:#e7f0f8;color:#35648f"><i data-lucide="sparkles" class="i"></i></div><h2>Gợi ý cho vùng của bạn</h2></div>
+          <span class="pill blue">AI · tham khảo</span>
+        </div>
+        <p class="small" style="line-height:1.6;margin:0 0 8px">Với <b>Đồng bằng sông Hồng</b>, nên bắt đầu gieo lúa Đông Xuân từ <b>10/02 – 20/02</b> để tránh rét đậm. Dự báo tuần tới có mưa nhỏ, hạn chế bón phân đạm.</p>
+        <div class="row" style="gap:6px">
+          <button class="btn sm primary">Áp dụng lịch</button>
+          <button class="btn sm">Xem chi tiết</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

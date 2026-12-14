@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>00 - Cover & Design system | AgriAcademy v2</title>
+<style>
+@import url('assets/fonts/be-vietnam-pro.css');
+:root{
+  --bg:#f2f5ee; --surface:#fff; --ink:#12261b; --ink-2:#3a4e42; --muted:#6b7d71; --muted-2:#8c9d92;
+  --line:#e4ead9; --g950:#0a2417; --g900:#103a29; --g800:#154a33; --g700:#1a6642; --g600:#22885a;
+  --g500:#33a86f; --g300:#7fcfa3; --g100:#dff2e6; --g50:#f0f9f3; --amber:#d99a2b; --amber-100:#fbeed3;
+  --red:#b7472f; --red-100:#fbe7e2;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.cover{width:1440px;height:900px;display:grid;grid-template-columns:520px 1fr;overflow:hidden;background:var(--bg)}
+.left{position:relative;overflow:hidden;padding:48px 46px;display:flex;flex-direction:column;color:#eaf7ef;
+  background:radial-gradient(120% 90% at 0% 0%,#18573b 0%,#103a29 48%,#092214 100%)}
+.left::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(127,207,163,.10);left:-170px;bottom:-150px}
+.left::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.08);right:-110px;top:90px}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(145deg,#9be7bb 0%,#4fbb82 58%,#f0c766 100%);color:#0a2417;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+.bname{font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.bsub{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#93bfa7;margin-top:4px;font-weight:600}
+.kicker{margin-top:86px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#91d4ae;font-weight:700;position:relative;z-index:1}
+.title{font-size:46px;line-height:1.06;letter-spacing:-.055em;font-weight:800;margin:14px 0 16px;position:relative;z-index:1}
+.title em{font-style:normal;color:#f0c766}
+.desc{font-size:12.5px;line-height:1.75;color:#b9d7c5;max-width:352px;position:relative;z-index:1}
+.meta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;position:relative;z-index:1}
+.meta div{border-top:1px solid rgba(255,255,255,.14);padding-top:9px}
+.meta span{display:block;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#7fae96;font-weight:600}
+.meta b{display:block;font-size:11px;font-weight:600;color:#eaf7ef;margin-top:4px}
+.crop{position:absolute;right:-6px;bottom:118px;width:210px;opacity:.5;z-index:0}
+.crop img{width:100%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.25))}
+.right{padding:44px 52px 34px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--g600);font-weight:800}
+.top h2{font-size:27px;letter-spacing:-.045em;margin:7px 0 0;line-height:1.15}
+.top p{font-size:10.5px;color:var(--muted);margin:7px 0 0;line-height:1.6;max-width:430px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:9px;color:var(--g700);font-weight:700;white-space:nowrap}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.principle{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 17px;box-shadow:0 1px 2px rgba(13,38,26,.04),0 10px 26px rgba(13,38,26,.04)}
+.principle .n{font-size:9px;font-weight:800;color:var(--g600);letter-spacing:.1em}
+.principle h3{font-size:12px;margin:7px 0 0;letter-spacing:-.02em}
+.principle p{font-size:9.5px;color:var(--muted);line-height:1.65;margin:5px 0 0}
+.block{margin-top:26px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.block-head h3{font-size:12px;margin:0;letter-spacing:-.02em}
+.block-head span{font-size:8.5px;color:var(--muted-2)}
+.palette{display:flex;gap:8px;margin-top:10px}
+.sw{flex:1;height:62px;border-radius:10px;position:relative;border:1px solid rgba(0,0,0,.05)}
+.sw span{position:absolute;left:8px;bottom:6px;font-size:7px;font-weight:700;letter-spacing:.05em}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;box-shadow:0 1px 2px rgba(13,38,26,.04)}
+.trow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eef2e7}
+.trow:last-child{border-bottom:0;padding-bottom:0}
+.trow b{letter-spacing:-.03em}
+.trow span{font-size:8px;color:var(--muted-2)}
+.comps{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.btn{font:inherit;border:0;border-radius:8px;padding:7px 12px;font-size:9px;font-weight:700}
+.btn.primary{background:var(--g600);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink-2);font-weight:600}
+.chip{font-size:8.5px;font-weight:700;border-radius:999px;padding:4px 9px}
+.chip.ok{background:var(--g100);color:#14502f}
+.chip.pend{background:var(--amber-100);color:#8a5a0c}
+.chip.late{background:var(--red-100);color:#8f2f1c}
+.field{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:9px;height:34px;display:flex;align-items:center;padding:0 10px;font-size:9.5px;color:var(--ink-2);justify-content:space-between}
+.field i{font-style:normal;color:var(--muted-2);font-size:8px}
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.inv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;position:relative;overflow:hidden}
+.inv div::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--g500)}
+.inv b{display:block;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--g800);line-height:1}
+.inv span{display:block;font-size:9px;color:var(--muted);margin-top:6px;line-height:1.5}
+.inv em{font-style:normal;display:block;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--g600);font-weight:800;margin-bottom:7px}
+.roles{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.role{border:1px solid var(--line);background:var(--g50);border-radius:8px;padding:6px 9px;font-size:8.5px;font-weight:600;color:var(--g800)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;font-size:8.5px;color:var(--muted-2)}
+.foot b{color:var(--g700)}
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="left">
+      <div class="brand">
+        <div class="mark">🌱</div>
+        <div><div class="bname">AgriAcademy</div><div class="bsub">Nông nghiệp · CSE122</div></div>
+      </div>
+
+      <div class="kicker">BTL-31 · Thiết kế lại · v2</div>
+      <div class="title">Vụ mùa dẫn đường,<br><em>học tập</em> trong từng<br>việc thực địa</div>
+      <div class="desc">Bản thiết kế lại cho hệ thống hỗ trợ giảng dạy và học tập môn Nông nghiệp. Bỏ dashboard trang trí, đưa công việc ngoài đồng, bằng chứng và phản hồi giảng viên về cùng một chỗ.</div>
+
+      <div class="crop"><img src="assets/crop-lua.svg" alt=""></div>
+
+      <div class="meta">
+        <div><span>Nhóm</span><b>AgriAcademy · 3 thành viên</b></div>
+        <div><span>Phiên bản</span><b>v2 · 15/12/2026</b></div>
+        <div><span>Phạm vi</span><b>4 vai trò · desktop + mobile</b></div>
+        <div><span>Thực hiện</span><b>Kombai · Claude Opus 5.5</b></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="top">
+        <div>
+          <div class="eyebrow">Design system · v2</div>
+          <h2>Một ngôn ngữ, bốn vai trò</h2>
+          <p>Nền tảng dùng chung cho sinh viên, giảng viên, quản trị và khách: màu nông nghiệp, chữ rõ, thành phần tái sử dụng và trạng thái đầy đủ.</p>
+        </div>
+        <span class="tag">Draft · không nộp LMS</span>
+      </div>
+
+      <div class="principles">
+        <div class="principle"><div class="n">01</div><h3>Việc thật lên trước</h3><p>Mỗi màn trả lời một câu hỏi: hôm nay làm gì, giai đoạn nào tới hạn, bằng chứng nào còn thiếu.</p></div>
+        <div class="principle"><div class="n">02</div><h3>Bằng chứng gắn hồ sơ</h3><p>Nhật ký, ảnh, số đo và trạng thái duyệt nằm cùng một hồ sơ — không tách thành thẻ rời.</p></div>
+        <div class="principle"><div class="n">03</div><h3>Trạng thái bằng bề mặt</h3><p>Tải, rỗng, lỗi, chờ duyệt, quá hạn khác nhau bằng nền, viền và nhãn thay vì pill màu.</p></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h3>Bảng màu</h3><span>10 token chính</span></div>
+        <div class="palette">
+          <div class="sw" style="background:#092214"><span style="color:#9cc5ae">#092214</span></div>
+          <div class="sw" style="background:#103a29"><span style="color:#9cc5ae">#103A29</span></div>
+          <div class="sw" style="background:#1a6642"><span style="color:#cde7d8">#1A6642</span></div>
+          <div class="sw" style="background:#22885a"><span style="color:#eaf7ef">#22885A</span></div>
+          <div class="sw" style="background:#7fcfa3"><span style="color:#0a2417">#7FCFA3</span></div>
+          <div class="sw" style="background:#d99a2b"><span style="color:#3b2a05">#D99A2B</span></div>
+          <div class="sw" style="background:#b7472f"><span style="color:#fbe7e2">#B7472F</span></div>
+          <div class="sw" style="background:#ffffff"><span style="color:#6b7d71">#FFFFFF</span></div>
+          <div class="sw" style="background:#f2f5ee"><span style="color:#6b7d71">#F2F5EE</span></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="block-head" style="margin-bottom:5px"><h3>Typography</h3><span>Be Vietnam Pro</span></div>
+          <div class="trow"><b style="font-size:23px">AgriAcademy</b><span>Display · 800</span></div>
+          <div class="trow"><b style="font-size:14.5px">Lịch mùa vụ 2026</b><span>Title · 800/28</span></div>
+          <div class="trow"><b style="font-size:11.5px">Ghi nhật ký canh tác</b><span>Body · 500/15</span></div>
+          <div class="trow"><b style="font-size:9px">Cập nhật 17/03/2026 · 07:30</b><span>Meta · 500/12</span></div>
+        </div>
+        <div class="card">
+          <div class="block-head" style="margin-bottom:8px"><h3>Components</h3><span>Tái sử dụng</span></div>
+          <div class="comps">
+            <button class="btn primary">Thêm nhật ký</button>
+            <button class="btn ghost">Xuất PDF</button>
+            <span class="chip ok">Đã duyệt</span>
+            <span class="chip pend">Chờ duyệt</span>
+            <span class="chip late">Quá hạn 2 ngày</span>
+          </div>
+          <div class="field"><span>Lúa — Đông Xuân 2026</span><i>Đã chọn</i></div>
+          <div class="roles">
+            <span class="role">Khách</span><span class="role">Sinh viên</span><span class="role">Giảng viên</span><span class="role">Quản trị</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inv">
+        <div><em>Desktop</em><b>05</b><span>màn sinh viên: tổng quan, lịch vụ, nhật ký, chẩn đoán, trạng thái</span></div>
+        <div><em>Trạng thái</em><b>06</b><span>tải · rỗng · lỗi · chờ duyệt · quá hạn · mất kết nối</span></div>
+        <div><em>Mobile</em><b>02</b><span>lịch tuần và chi tiết giai đoạn, chạm 48px</span></div>
+        <div><em>Vai trò khác</em><b>05</b><span>giảng viên, quản trị, khách — cùng design system</span></div>
+      </div>
+
+      <div class="foot"><span>© 2026 AgriAcademy · Đồ án CSE122 — Nhóm BTL-31</span><span>Mockup thử nghiệm · <b>không nộp LMS</b></span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện sâu bệnh — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="admin" data-active="pests">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Quản trị · Thư viện</div>
+        <h1>Thư viện sâu bệnh</h1>
+        <p class="sub">Duyệt hồ sơ mới, cập nhật triệu chứng và biện pháp phòng trị dùng chung toàn hệ thống.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="upload" class="i"></i> Nhập dữ liệu</button>
+        <button class="btn primary"><i data-lucide="plus" class="i"></i> Thêm hồ sơ</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat tight"><div class="label">Tổng hồ sơ</div><div class="value">24</div><div class="trend"><i data-lucide="bug" class="i"></i> 8 cây trồng</div></div>
+      <div class="card stat tight amber"><div class="label">Chờ duyệt</div><div class="value">4</div><div class="trend" style="color:#9a6210"><i data-lucide="clock" class="i"></i> 1 quá 48 giờ</div></div>
+      <div class="card stat tight blue"><div class="label">Đã duyệt</div><div class="value">18</div><div class="trend" style="color:#35648f"><i data-lucide="check" class="i"></i> Đang sử dụng</div></div>
+      <div class="card stat tight violet"><div class="label">Lượt tra cứu</div><div class="value">1.284</div><div class="trend" style="color:#62519c"><i data-lucide="search" class="i"></i> 30 ngày qua</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.5fr .9fr;gap:14px">
+      <div class="card flush">
+        <div style="padding:13px 14px 0">
+          <div class="between">
+            <div class="chips"><span class="chip on">Chờ duyệt (4)</span><span class="chip">Đã duyệt (18)</span><span class="chip">Từ chối (2)</span></div>
+            <div class="search" style="width:200px;background:#f7faf5"><i data-lucide="search" class="i"></i><span>Tìm sâu bệnh…</span></div>
+          </div>
+        </div>
+        <table class="table" style="margin-top:6px">
+          <thead><tr><th style="width:22px"><input type="checkbox" /></th><th>Sâu bệnh</th><th>Cây trồng</th><th>Mức thiệt hại</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody>
+            <tr style="background:var(--green-50)">
+              <td><input type="checkbox" checked /></td>
+              <td><div class="who"><div class="mini-avatar" style="background:var(--amber-100);color:#9a6210">🐛</div><div><b>Sâu cuốn lá nhỏ</b><span>Cnaphalocrocis medinalis</span></div></div></td>
+              <td>Lúa</td><td><span class="pill red">Cao</span></td><td><span class="pill amber">Chờ duyệt</span></td><td><button class="btn sm">Xem</button></td>
+            </tr>
+            <tr><td><input type="checkbox" /></td><td><div class="who"><div class="mini-avatar" style="background:var(--red-100);color:#a63d32">🍄</div><div><b>Bệnh đạo ôn</b><span>Magnaporthe oryzae</span></div></div></td><td>Lúa</td><td><span class="pill red">Cao</span></td><td><span class="pill amber">Chờ duyệt</span></td><td><button class="btn sm">Xem</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td><div class="who"><div class="mini-avatar" style="background:var(--blue-100);color:#35648f">🐛</div><div><b>Bọ trĩ lúa</b><span>Thrips palmi</span></div></div></td><td>Lúa</td><td><span class="pill amber">Trung bình</span></td><td><span class="pill amber">Chờ duyệt</span></td><td><button class="btn sm">Xem</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td><div class="who"><div class="mini-avatar" style="background:var(--violet-100);color:#62519c">🍅</div><div><b>Bệnh mốc sương</b><span>Phytophthora infestans</span></div></div></td><td>Cà chua</td><td><span class="pill red">Cao</span></td><td><span class="pill">Đã duyệt</span></td><td><button class="btn sm">Sửa</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td><div class="who"><div class="mini-avatar" style="background:var(--green-100);color:var(--green-800)">🐛</div><div><b>Sâu tơ</b><span>Plutella xylostella</span></div></div></td><td>Cải bắp</td><td><span class="pill amber">Trung bình</span></td><td><span class="pill">Đã duyệt</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          </tbody>
+        </table>
+        <div class="between" style="padding:10px 14px;border-top:1px solid var(--line)"><span class="tiny muted">Chọn 1 hồ sơ để xem chi tiết</span><div class="row"><button class="btn sm"><i data-lucide="chevron-left" class="i"></i></button><button class="btn sm primary">1</button><button class="btn sm">2</button><button class="btn sm"><i data-lucide="chevron-right" class="i"></i></button></div></div>
+      </div>
+
+      <div class="card">
+        <div class="between" style="margin-bottom:8px">
+          <span class="pill amber">Chờ duyệt</span>
+          <span class="tiny muted">Gửi 2 giờ trước</span>
+        </div>
+        <div class="result-head" style="margin-bottom:9px">
+          <div class="result-ico"><i data-lucide="bug" class="i"></i></div>
+          <div><h3 style="font-size:14px">Sâu cuốn lá nhỏ</h3><div class="latin">Cnaphalocrocis medinalis</div></div>
+        </div>
+        <div class="grid g2" style="gap:6px;margin-bottom:9px">
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px"><div class="tiny muted">Cây ký chủ</div><div class="small strong">Lúa, ngô</div></div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px"><div class="tiny muted">Mức thiệt hại</div><div class="small strong" style="color:#a63d32">Cao</div></div>
+        </div>
+        <div class="tiny strong" style="margin-bottom:3px">Triệu chứng</div>
+        <div class="chips" style="margin-bottom:8px"><span class="chip on">Lá quăn</span><span class="chip on">Đốm nâu</span><span class="chip on">Lá vàng</span></div>
+        <div class="tiny strong" style="margin-bottom:3px">Biện pháp</div>
+        <p class="small" style="line-height:1.55;color:var(--muted);margin:0 0 9px">Ngắt ổ sâu, phun Bacillus thuringiensis, bảo vệ thiên địch. Theo dõi 2 lần/tuần vào giai đoạn đẻ nhánh.</p>
+        <div class="quote" style="margin-bottom:9px"><b>Người gửi:</b> Nguyễn Đình Sang · 2551271210<br><b>Nguồn:</b> Tài liệu BVTV · kiểm chứng thực địa</div>
+        <div class="row">
+          <button class="btn primary sm grow"><i data-lucide="check" class="i"></i> Duyệt hồ sơ</button>
+          <button class="btn danger sm">Từ chối</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 - Mobile chi tiáº¿t giai Ä‘oáº¡n | AgriAcademy</title>
+</head>
+<body>
+<style>
+@import url('assets/tabler/tabler-icons.min.css');
+@import url('assets/fonts/be-vietnam-pro.css');
+:root{
+  --bg:#f4f7f0; --surface:#fff; --ink:#12261b; --ink-2:#3a4e42; --muted:#6b7d71; --muted-2:#8c9d92;
+  --line:#e4ead9; --line-2:#eef2e7; --line-strong:#d5dfc8;
+  --g800:#154a33; --g700:#1a6642; --g600:#22885a; --g500:#33a86f; --g100:#dff2e6; --g50:#f0f9f3;
+  --amber-700:#8a5a0c; --amber-100:#fbeed3; --red:#b7472f; --red-100:#fbe7e2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:#e8ebe3;display:grid;place-items:start center}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block}
+.phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden}
+.sbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.sicons{display:flex;align-items:center;gap:5px}
+.sig{display:flex;gap:1.5px;align-items:flex-end;height:9px}
+.sig i{width:3px;background:var(--ink);border-radius:1px;display:block}
+.sig i:nth-child(1){height:3px}.sig i:nth-child(2){height:5px}.sig i:nth-child(3){height:7px}.sig i:nth-child(4){height:9px}
+.batt{width:19px;height:10px;border:1.4px solid rgba(18,38,27,.6);border-radius:3px;position:relative}
+.batt::after{content:"";position:absolute;right:-3.5px;top:2.5px;width:2px;height:4px;background:rgba(18,38,27,.6);border-radius:0 1px 1px 0}
+.batt i{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:68%;background:var(--ink);border-radius:1.5px}
+.head{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.hbtn{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;color:#41564a}
+.htx{flex:1;min-width:0;text-align:center}
+.htx b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.htx span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.body{padding:0 16px 104px;height:calc(844px - 100px);overflow:hidden}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hero{padding:14px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hrow b{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.chip.on{background:var(--g100);color:var(--g800)}
+.chip.due{background:var(--amber-100);color:var(--amber-700)}
+.chip.done{background:#eef1ea;color:#5b6e62}
+.dates{font-size:11.5px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.progress{height:7px;border-radius:99px;background:#e6ece0;overflow:hidden;margin-top:11px}
+.progress i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--g600),var(--g500))}
+.pmeta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.sec-t{display:flex;align-items:center;justify-content:space-between;margin:15px 2px 7px}
+.sec-t b{font-size:12.5px;font-weight:700}
+.sec-t span{font-size:11px;color:var(--g700);font-weight:600}
+.kr{display:flex;align-items:center;gap:10px;padding:10px 13px;border-top:1px solid var(--line-2)}
+.kr:first-child{border-top:0}
+.kr .ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--g50);color:var(--g700)}
+.kr .ico.amber{background:var(--amber-100);color:var(--amber-700)}
+.kr .tx{flex:1;min-width:0}
+.kr b{font-size:12.5px;font-weight:600;display:block}
+.kr span{font-size:11px;color:var(--muted);display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.kr .ok{font-size:15px;color:var(--g600)}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-top:1px solid var(--line-2)}
+.task:first-child{border-top:0}
+.box{width:19px;height:19px;flex:0 0 19px;border-radius:6px;border:1.6px solid #c9d5cb;display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.box.on{background:var(--g600);border-color:var(--g600)}
+.t1{font-size:13px;font-weight:600;line-height:1.35}
+.t1.done{color:var(--muted);text-decoration:line-through;text-decoration-campo:#c2cfc6}
+.t2{font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.t2 .late{color:var(--amber-700);font-weight:700}
+.photos{display:flex;gap:7px;padding:12px 13px}
+.photos img{width:88px;height:66px;border-radius:9px;object-fit:cover;border:1px solid #e3e9dc}
+.photos .addph{width:88px;height:66px;border-radius:9px;border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--g600);font-size:18px;background:#fbfcf8}
+.note{display:flex;gap:8px;align-items:flex-start;padding:11px 13px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted);line-height:1.5}
+.note .ti{font-size:14px;color:var(--amber-700);margin-top:1px}
+.cta{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 22px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px);display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:13px;border:1px solid var(--line-strong);background:#fff;font-size:13.5px;font-weight:700;color:#2d4136;white-space:nowrap}
+.btn.pri{flex:1;background:var(--g700);border-color:var(--g700);color:#fff;box-shadow:0 10px 22px rgba(26,102,66,.28)}
+.btn.pri .ti{font-size:17px}
+.btn.icon{width:48px;flex:0 0 48px;font-size:19px;color:#41564a}
+</style>
+<div class="phone" data-kid="1" data-name="phone screen mockup container">
+<div class="sbar" data-kid="1-1" data-name="status bar">
+<b data-kid="1-1-1" data-name="status bar clock time">9:41</b>
+<div class="sicons" data-kid="1-1-2" data-name="status bar icons group">
+<span class="sig" data-kid="1-1-2-1" data-name="cellular signal strength bars"><i data-kid="1-1-2-1-1" data-name="signal bar 1"></i><i data-kid="1-1-2-1-2" data-name="signal bar 2"></i><i data-kid="1-1-2-1-3" data-name="signal bar 3"></i><i data-kid="1-1-2-1-4" data-name="signal bar 4"></i></span>
+<span class="batt" data-kid="1-1-2-2" data-name="battery level indicator"><i data-kid="1-1-2-2-1" data-name="battery charge fill"></i></span>
+</div>
+</div>
+<div class="head" data-kid="1-2" data-name="detail page header bar">
+<button class="hbtn" data-kid="1-2-1" data-name="back navigation button"><i class="ti ti-chevron-left" data-kid="1-2-1-1" data-name="left chevron icon"></i></button>
+<div class="htx" data-kid="1-2-2" data-name="header title group"><b data-kid="1-2-2-1" data-name="growth stage title">Đẻ nhánh</b><span data-kid="1-2-2-2" data-name="crop and season subtitle">Lúa — Đông Xuân 2026</span></div>
+<button class="hbtn" data-kid="1-2-3" data-name="edit settings button"><i class="ti ti-pencil" data-kid="1-2-3-1" data-name="pencil edit icon"></i></button>
+</div>
+<div class="body" data-kid="1-3" data-name="scrollable page body">
+<div class="card" data-kid="1-3-1" data-name="growth phase summary card">
+<div class="hero" data-kid="1-3-1-1" data-name="phase summary content">
+<div class="hrow" data-kid="1-3-1-1-1" data-name="phase name and status row"><b data-kid="1-3-1-1-1-1" data-name="current phase name heading">Đẻ nhánh</b><span class="chip on" data-kid="1-3-1-1-1-2" data-name="in-progress status chip">Đang diễn ra</span></div>
+<div class="dates" data-kid="1-3-1-1-2" data-name="date range and total duration text">12/02 – 05/04 · 53 ngày</div>
+<div class="progress" data-kid="1-3-1-1-3" data-name="phase progress track"><i data-kid="1-3-1-1-3-1" data-name="phase progress fill bar"></i></div>
+<div class="pmeta" data-kid="1-3-1-1-4" data-name="progress meta row"><span data-kid="1-3-1-1-4-1" data-name="day count label">Ngày 34/53</span><span data-kid="1-3-1-1-4-2" data-name="remaining days label">Còn 19 ngày</span></div>
+</div>
+</div>
+<div class="sec-t" data-kid="1-3-2" data-name="techniques section header"><b data-kid="1-3-2-1" data-name="techniques section title">Kỹ thuật giai đoạn</b><span data-kid="1-3-2-2" data-name="chapter reference label">Chương 4</span></div>
+<div class="card" data-kid="1-3-3" data-name="techniques list card">
+<div class="kr" data-kid="1-3-3-1" data-name="water level technique row">
+<span class="ico" data-kid="1-3-3-1-1" data-name="water droplet icon container"><i class="ti ti-droplet" data-kid="1-3-3-1-1-1" data-name="water droplet icon"></i></span>
+<div class="tx" data-kid="1-3-3-1-2" data-name="technique text container"><b data-kid="1-3-3-1-2-1" data-name="technique action title">Giữ mực nước 3–5 cm</b><span data-kid="1-3-3-1-2-2" data-name="technique measurement detail">Đo 16/03 · 3 cm</span></div>
+<i class="ti ti-check ok" data-kid="1-3-3-1-3" data-name="completed checkmark icon"></i>
+</div>
+<div class="kr" data-kid="1-3-3-2" data-name="fertilizer technique row">
+<span class="ico amber" data-kid="1-3-3-2-1" data-name="plant icon container"><i class="ti ti-plant" data-kid="1-3-3-2-1-1" data-name="plant icon"></i></span>
+<div class="tx" data-kid="1-3-3-2-2" data-name="technique text container"><b data-kid="1-3-3-2-2-1" data-name="fertilizer action title">Bón NPK 16-16-8 · 2 đợt</b><span data-kid="1-3-3-2-2-2" data-name="fertilizer dosage detail">12,5 kg / 500 m² mỗi đợt</span></div>
+<i class="ti ti-chevron-right" data-kid="1-3-3-2-3" data-name="right chevron navigation icon" style="color:var(--muted-2);font-size:15px"></i>
+</div>
+<div class="kr" data-kid="1-3-3-3" data-name="transplanting technique row">
+<span class="ico" data-kid="1-3-3-3-1" data-name="leaf icon container"><i class="ti ti-leaf" data-kid="1-3-3-3-1-1" data-name="leaf icon"></i></span>
+<div class="tx" data-kid="1-3-3-3-2" data-name="technique text container"><b data-kid="1-3-3-3-2-1" data-name="transplanting action title">Tỉa dặm, bổ sung mạ</b><span data-kid="1-3-3-3-2-2" data-name="transplanting completion detail">Đã làm 05/03</span></div>
+<i class="ti ti-check ok" data-kid="1-3-3-3-3" data-name="completed checkmark icon"></i>
+</div>
+</div>
+<div class="sec-t" data-kid="1-3-4" data-name="tasks section header"><b data-kid="1-3-4-1" data-name="tasks section title">Việc trong giai đoạn</b><span data-kid="1-3-4-2" data-name="tasks completion count label">2/3 xong</span></div>
+<div class="card" data-kid="1-3-5" data-name="tasks list card">
+<div class="task" data-kid="1-3-5-1" data-name="completed fertilization task">
+<span class="box on" data-kid="1-3-5-1-1" data-name="checked checkbox"><i class="ti ti-check" data-kid="1-3-5-1-1-1" data-name="checkbox checkmark icon"></i></span>
+<div data-kid="1-3-5-1-2" data-name="task detail container" style="flex:1;min-width:0">
+<div class="t1 done" data-kid="1-3-5-1-2-1" data-name="completed task title">Bón phân đợt 1</div>
+<div class="t2" data-kid="1-3-5-1-2-2" data-name="task completion detail">13/03 · 10 kg / 500 m²</div>
+</div>
+</div>
+<div class="task" data-kid="1-3-5-2" data-name="pending fertilization task">
+<span class="box" data-kid="1-3-5-2-1" data-name="unchecked checkbox"></span>
+<div data-kid="1-3-5-2-2" data-name="task detail container" style="flex:1;min-width:0">
+<div class="t1" data-kid="1-3-5-2-2-1" data-name="pending task title">Bón phân đợt 2</div>
+<div class="t2" data-kid="1-3-5-2-2-2" data-name="task deadline detail"><span class="late" data-kid="1-3-5-2-2-2-1" data-name="deadline date label">Hạn 20/03</span> · còn 3 ngày</div>
+</div>
+</div>
+</div>
+<div class="sec-t" data-kid="1-3-6" data-name="photos section header"><b data-kid="1-3-6-1" data-name="photos section title">Ảnh minh chứng</b><span data-kid="1-3-6-2" data-name="photo count label">2 ảnh</span></div>
+<div class="card" data-kid="1-3-7" data-name="evidence photos card">
+<div class="photos" data-kid="1-3-7-1" data-name="evidence photos row">
+<img alt="Minh chứng: đo mực nước trong ruộng" data-kid="1-3-7-1-1" data-name="water level measurement evidence photo" decoding="async" loading="lazy" src="assets/img/photo-1.jpg"/>
+<img alt="Minh chứng: lá lúa bị cuốn" data-kid="1-3-7-1-2" data-name="rice leaf damage evidence photo" decoding="async" loading="lazy" src="assets/img/photo-3.jpg"/>
+<span class="addph" data-kid="1-3-7-1-3" data-name="add photo button"><i class="ti ti-plus" data-kid="1-3-7-1-3-1" data-name="plus icon"></i></span>
+</div>
+<div class="note" data-kid="1-3-7-2" data-name="photo requirements note"><i class="ti ti-info-circle" data-kid="1-3-7-2-1" data-name="info icon"></i><span data-kid="1-3-7-2-2" data-name="photo requirements note text">Ảnh bắt buộc khi đánh dấu hoàn thành giai đoạn làm đòng.</span></div>
+</div>
+</div>
+<div class="cta" data-kid="1-4" data-name="bottom action bar">
+<button class="btn icon" data-kid="1-4-1" data-name="photo camera button"><i class="ti ti-camera" data-kid="1-4-1-1" data-name="camera icon"></i></button>
+<button class="btn pri" data-kid="1-4-2" data-name="mark complete call-to-action button"><i class="ti ti-check" data-kid="1-4-2-1" data-name="checkmark icon"></i>Đánh dấu hoàn thành</button>
+</div>
+</div>
+</body>
+</html>

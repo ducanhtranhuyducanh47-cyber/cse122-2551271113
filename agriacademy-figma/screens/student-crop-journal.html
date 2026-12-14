@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhật ký canh tác — AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="student" data-active="journal">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Theo dõi · Theo ngày</div>
+        <h1>Nhật ký canh tác</h1>
+        <p class="sub">Ghi lại hoạt động, ảnh và ghi chú để đối chiếu tiến trình chăm sóc với kỹ thuật chuẩn.</p>
+      </div>
+      <div class="row">
+        <select class="select" style="width:auto"><option>Vụ Lúa — Đông Xuân</option><option>Vụ Cà chua — Thu Đông</option></select>
+        <button class="btn"><i data-lucide="filter" class="i"></i> Lọc</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat tight"><div class="label">Tổng hoạt động</div><div class="value">28</div><div class="trend"><i data-lucide="notebook-pen" class="i"></i> Trong vụ hiện tại</div></div>
+      <div class="card stat tight amber"><div class="label">Ngày có ghi chép</div><div class="value">19<small>/24</small></div><div class="trend" style="color:#9a6210"><i data-lucide="calendar-check" class="i"></i> 79% ngày</div></div>
+      <div class="card stat tight blue"><div class="label">Ảnh minh chứng</div><div class="value">42</div><div class="trend" style="color:#35648f"><i data-lucide="image" class="i"></i> Đã lưu</div></div>
+      <div class="card stat tight violet"><div class="label">Ghi chép liên tiếp</div><div class="value">7<small> ngày</small></div><div class="trend" style="color:#62519c"><i data-lucide="flame" class="i"></i> Giữ chuỗi!</div></div>
+    </div>
+
+    <div class="grid g-3-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><div class="ico"><i data-lucide="notebook-pen" class="i"></i></div><h2>Hoạt động gần đây</h2></div>
+          <div class="row"><span class="pill">Vụ Lúa</span><button class="btn ghost sm"><i data-lucide="calendar" class="i"></i> Lịch</button></div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head"><b>Tưới nước ruộng</b><span>Hôm nay · 07:30</span><span class="pill">Lúa</span></div>
+            <p>Giữ mực nước 3–5 cm, kiểm tra bờ bao sau mưa đêm. Nước trong, không có rêu.</p>
+            <div class="tl-photos"><i class="photo-a">🌾</i><i class="photo-c">💧</i><i class="photo-a">🌱</i></div>
+          </div>
+          <div class="tl-item amber">
+            <div class="tl-head"><b>Bón phân đợt 2</b><span>13/12 · 16:10</span><span class="pill amber">Lúa</span></div>
+            <p>Bón 25 kg NPK/1.000 m², rải đều theo hàng. Ghi nhận mưa nhẹ sau bón 2 giờ.</p>
+            <div class="tl-photos"><i class="photo-b">🧪</i><i class="photo-a">🌾</i></div>
+          </div>
+          <div class="tl-item blue">
+            <div class="tl-head"><b>Kiểm tra sâu bệnh</b><span>12/12 · 08:45</span><span class="pill blue">Lúa</span></div>
+            <p>Phát hiện vài lá bị cuốn, mật độ thấp. Đã chụp ảnh và chẩn đoán sâu cuốn lá nhỏ.</p>
+            <div class="tl-photos"><i class="photo-a">🐛</i><i class="photo-b">🌿</i><i class="photo-a">🌾</i></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><b>Làm cỏ & xới đất</b><span>10/12 · 15:20</span><span class="pill">Lúa</span></div>
+            <p>Dọn cỏ bờ thửa, xới nhẹ quanh gốc. Không phát hiện ốc bươu vàng.</p>
+            <div class="tl-photos"><i class="photo-c">🌿</i></div>
+          </div>
+        </div>
+        <div class="between" style="border-top:1px solid #eef2ea;padding-top:9px">
+          <span class="tiny muted">Hiển thị 4 / 28 hoạt động</span>
+          <button class="btn sm">Xem tất cả <i data-lucide="arrow-right" class="i"></i></button>
+        </div>
+      </div>
+
+      <div class="grid" style="gap:14px">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><div class="ico" style="background:var(--amber-100);color:#a56b14"><i data-lucide="plus-circle" class="i"></i></div><h2>Thêm nhật ký mới</h2></div>
+            <span class="tiny muted">Hôm nay</span>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Cây trồng</label><select class="select"><option>Lúa — Đông Xuân</option><option>Cà chua — Thu Đông</option></select></div>
+            <div class="field"><label>Hoạt động</label><select class="select"><option>Tưới nước</option><option>Bón phân</option><option>Kiểm tra sâu bệnh</option><option>Làm cỏ</option></select></div>
+          </div>
+          <div class="field"><label>Ghi chú</label><textarea class="textarea" placeholder="Mô tả tình trạng, liều lượng, thời tiết…"></textarea></div>
+          <div class="field"><label>Ảnh minh chứng</label><div class="upload"><i data-lucide="image-plus" class="i"></i>Kéo ảnh vào đây hoặc <b style="color:var(--green-700)">chọn tệp</b><br><span class="tiny">JPG, PNG · tối đa 5 MB</span></div></div>
+          <div class="between"><span class="tiny muted">Bắt buộc: cây trồng, hoạt động</span><button class="btn primary sm"><i data-lucide="check" class="i"></i> Lưu nhật ký</button></div>
+        </div>
+
+        <div class="card tight">
+          <div class="between" style="margin-bottom:8px"><h2>Ảnh gần đây</h2><a class="tiny strong" style="color:var(--green-700)" href="#">Tất cả</a></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+            <div class="photo-a" style="height:52px;border-radius:8px;display:grid;place-items:center;font-size:19px">🌾</div>
+            <div class="photo-b" style="height:52px;border-radius:8px;display:grid;place-items:center;font-size:19px">🧪</div>
+            <div class="photo-c" style="height:52px;border-radius:8px;display:grid;place-items:center;font-size:19px">💧</div>
+            <div class="photo-d" style="height:52px;border-radius:8px;display:grid;place-items:center;font-size:19px">🌱</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>
